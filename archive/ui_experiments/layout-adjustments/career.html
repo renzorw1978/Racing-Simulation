@@ -1,0 +1,111 @@
+
+
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Career · Racing Manager</title><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/market.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dashboard.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.css"></head>
+<body><header class="topbar">
+  <a href="/" class="brand"><span class="brand-mark">R</span> RACING <b>MANAGER</b></a>
+  <span class="edition">2026 · MANAGER</span>
+  
+  <div class="header-controls">
+    <form method="get" action="/game/home">
+      <label class="sr-only" for="browse-series">Browse series</label>
+      <select id="browse-series" name="series" onchange="this.form.submit()">
+        <option value="cup" selected>Cup Series</option><option value="oreilly" >O&#39;Reilly Series</option><option value="trucks" >Truck Series</option><option value="arca" >ARCA</option>
+      </select><noscript><button>View</button></noscript>
+    </form>
+    
+    <form method="post" action="/market-action" class="header-sim-form">
+      <input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="1">
+      <input type="hidden" name="action" value="simulate"><input type="hidden" name="return_page" value="career">
+      <input type="hidden" name="return_query" value="">
+      <button class="primary" title="Advance every series using your current race approach; progress saves automatically.">Simulate next week →</button>
+    </form>
+    
+  </div>
+  
+</header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="eyebrow">YOUR CAREER</div>
+  <nav aria-label="Main navigation">
+    
+    
+    
+    <a class="" href="/game/home?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>Home</a>
+    
+    
+    
+    <a class="" href="/game/team?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4"/></svg>My Team</a>
+    
+    
+    
+    <a class="" href="/game/competition?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3M8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 13v6M7 21h10M9 19h6"/></svg>Competition</a>
+    
+    
+    
+    <a class="" href="/game/news?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4V3M8 7h8M8 11h8M8 15h4M8 18h8"/></svg>News</a>
+    
+    
+    
+    <a class="" href="/game/history?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11h4v10M10 21V3h4v18M16 21V7h4v14"/></svg>History</a>
+    
+    
+    
+    <a class="" href="/game/office?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3V7M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></svg>Owner’s Office</a>
+    
+    
+    
+    <a class="current" href="/game/career?series=cup" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4V3M8 3v6h8V3M8 21v-7h8v7"/></svg>Career &amp; saves</a>
+    
+  </nav>
+  <div class="sidebar-footer"><small>test</small><p>Season</p>
+    <form method="post" action="/market-action" class="action-form">
+      <input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="1">
+      <input type="hidden" name="action" value="save"><input type="hidden" name="return_page" value="career"><button>Save career</button>
+    </form><small>Game actions autosave.</small>
+  </div>
+</aside>
+<main class="game-main">
+
+
+
+<div class="heading"><div><div class="eyebrow">CAREER & SAVES</div><h1>Your next chapter starts here.</h1><p>Continue a career or build a new racing world.</p></div></div>
+<div class="two-columns career-grid"><section class="card padded"><h2>Continue a career</h2><form method="post" action="/market-action" class="action-form action-load">
+<input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="1"><input type="hidden" name="action" value="load"><input type="hidden" name="return_page" value="career">
+<label>Save slot<select name="slot"><option selected>test</option></select></label><button class="primary" >Load career</button></form><p>Existing Streamlit saves work here. Progress saves automatically after game actions.</p><a class="button" href="/game/home">Return to test →</a></section>
+<section class="card padded"><h2>Create a new career</h2><form method="post" action="/market-action" class="action-form action-new">
+<input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="1"><input type="hidden" name="action" value="new"><input type="hidden" name="return_page" value="career">
+
+<div class="save-name-group"><label>Save name<input name="slot" required maxlength="80" placeholder="my_save" value="my_save"></label><label class="checkbox"><input type="checkbox" name="overwrite"> Replace existing save with this name</label></div>
+<label>Game mode<select name="mode" id="mode"><option value="manager">Manage Existing Team</option><option value="expansion">Create Expansion Team</option><option value="sandbox">World Sandbox</option><option value="single_season">Single Season</option></select></label>
+<label id="series-label">Starting series<select name="series" id="setup-series"><option value="cup">Cup Series</option><option value="oreilly">O&#39;Reilly Series</option><option value="trucks">Truck Series</option><option value="arca">ARCA</option></select></label>
+<label id="team-label">Managed team<select name="team" id="setup-team"></select></label>
+<p id="mode-note">Manage your team while all four series run together.</p>
+<label>Championship format<select name="format" id="format"><option value="chase">Chase</option><option value="playoffs">Elimination Playoffs</option><option value="full_season">Full Season</option></select></label><small>ARCA always uses full-season points.</small>
+<div id="single-settings" hidden><details open><summary>Single-season setup</summary><label>Roster<select name="roster"><option value="">Default series roster</option><option value="data/rosters/2018MENCS_roster.csv">2018MENCS_roster.csv</option><option value="data/rosters/arca_drivers_data.csv">arca_drivers_data.csv</option><option value="data/rosters/cup_drivers_data.csv">cup_drivers_data.csv</option><option value="data/rosters/oreilly_drivers_data.csv">oreilly_drivers_data.csv</option><option value="data/rosters/truck_drivers_data.csv">truck_drivers_data.csv</option></select></label><label>Schedule<select name="schedule"><option value="">Default series schedule</option><option value="data/schedules/2018MENCS.json">2018MENCS.json</option><option value="data/schedules/arca_schedule.json">arca_schedule.json</option><option value="data/schedules/cup_schedule.json">cup_schedule.json</option><option value="data/schedules/oreilly_schedule.json">oreilly_schedule.json</option><option value="data/schedules/truck_schedule.json">truck_schedule.json</option></select></label><label class="checkbox"><input type="checkbox" name="stages" checked> Stage racing</label></details>
+<section class="points-settings">
+  <label class="checkbox"><input id="custom-points" type="checkbox"> Custom race and stage points</label>
+  <div id="points-editors" hidden>
+    <p>Whole numbers, including zero. Add or remove scoring positions up to P43. Unlisted positions score zero.</p>
+    <div class="points-columns">
+    
+      <section class="points-editor" data-points-editor="finish" data-defaults="55,35,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1">
+        <h3>Race finish points</h3><input type="hidden" name="finish_points" value="">
+        <div class="points-grid" aria-label="Race finish points"></div>
+        <div class="points-actions"><button type="button" data-add-position>Add position +</button><button type="button" data-remove-position>Remove last −</button><span data-position-count aria-live="polite"></span></div>
+      </section>
+    
+      <section class="points-editor" data-points-editor="stage" data-defaults="10,9,8,7,6,5,4,3,2,1">
+        <h3>Stage points</h3><input type="hidden" name="stage_points" value="">
+        <div class="points-grid" aria-label="Stage points"></div>
+        <div class="points-actions"><button type="button" data-add-position>Add position +</button><button type="button" data-remove-position>Remove last −</button><span data-position-count aria-live="polite"></span></div>
+      </section>
+    
+    </div>
+  </div>
+</section>
+<details><summary>Race simulation settings</summary><label class="checkbox"><input type="checkbox" name="custom_race"> Use custom race settings</label><p>These values start with the selected series defaults. Probabilities use 0 to 1.</p><div class="settings-grid"><label>Clutch Weight<input type="number" min="0" step="0.01" name="setting_clutch_weight" data-setting="clutch_weight" value="0.12"></label><label>Race Day Init Sigma<input type="number" min="0" step="0.01" name="setting_race_day_init_sigma" data-setting="race_day_init_sigma" value="2.0"></label><label>Race Day Stage Sigma<input type="number" min="0" step="0.01" name="setting_race_day_stage_sigma" data-setting="race_day_stage_sigma" value="3.0"></label><label>Race Day Reversion<input type="number" min="0" step="0.01" name="setting_race_day_reversion" data-setting="race_day_reversion" value="0.55"></label><label>P Minor Base<input type="number" min="0" step="0.01" name="setting_p_minor_base" data-setting="p_minor_base" value="0.15"></label><label>P Major Base<input type="number" min="0" step="0.01" name="setting_p_major_base" data-setting="p_major_base" value="0.06"></label><label>Dnf Base<input type="number" min="0" step="0.01" name="setting_dnf_base" data-setting="dnf_base" value="0.01"></label><label>Dnf Chaos<input type="number" min="0" step="0.01" name="setting_dnf_chaos" data-setting="dnf_chaos" value="0.18"></label><label>Dnf Rel<input type="number" min="0" step="0.01" name="setting_dnf_rel" data-setting="dnf_rel" value="0.05"></label><label>Dnf Cons<input type="number" min="0" step="0.01" name="setting_dnf_cons" data-setting="dnf_cons" value="0.02"></label><label>Equip Weight<input type="number" min="0" step="0.01" name="setting_equip_weight" data-setting="equip_weight" value="0.4"></label><label>Pace Noise<input type="number" min="0" step="0.01" name="setting_pace_noise" data-setting="pace_noise" value="4.5"></label><label>Finish Noise<input type="number" min="0" step="0.01" name="setting_finish_noise" data-setting="finish_noise" value="18.5"></label><label>Mistake Scale<input type="number" min="0" step="0.01" name="setting_mistake_scale" data-setting="mistake_scale" value="18.0"></label><label>Minor Penalty minimum<input type="number" min="0" step="0.01" name="setting_minor_penalty_0" data-setting="minor_penalty" data-index="0" value="10.0"></label><label>Minor Penalty maximum<input type="number" min="0" step="0.01" name="setting_minor_penalty_1" data-setting="minor_penalty" data-index="1" value="18.0"></label><label>Major Penalty minimum<input type="number" min="0" step="0.01" name="setting_major_penalty_0" data-setting="major_penalty" data-index="0" value="20.0"></label><label>Major Penalty maximum<input type="number" min="0" step="0.01" name="setting_major_penalty_1" data-setting="major_penalty" data-index="1" value="35.0"></label><label>Winner Pool<input type="number" min="1" step="1" name="setting_winner_pool" data-setting="winner_pool" value="10"></label></div></details></div>
+<button class="primary" >Create career →</button></form></section></div><script id="setup-data" type="application/json">{"profiles": {"arca": {"clutch_weight": 0.12, "dnf_base": 0.01, "dnf_chaos": 0.18, "dnf_cons": 0.02, "dnf_rel": 0.05, "equip_weight": 1.04, "finish_noise": 5.0, "major_penalty": [6.0, 21.0], "minor_penalty": [1.0, 4.0], "mistake_scale": 6.0, "p_major_base": 0.06, "p_minor_base": 0.15, "pace_noise": 3.2, "race_day_init_sigma": 2.0, "race_day_reversion": 0.55, "race_day_stage_sigma": 3.0, "winner_pool": 2}, "cup": {"clutch_weight": 0.12, "dnf_base": 0.01, "dnf_chaos": 0.18, "dnf_cons": 0.02, "dnf_rel": 0.05, "equip_weight": 0.4, "finish_noise": 18.5, "major_penalty": [20.0, 35.0], "minor_penalty": [10.0, 18.0], "mistake_scale": 18.0, "p_major_base": 0.06, "p_minor_base": 0.15, "pace_noise": 4.5, "race_day_init_sigma": 2.0, "race_day_reversion": 0.55, "race_day_stage_sigma": 3.0, "winner_pool": 10}, "oreilly": {"clutch_weight": 0.12, "dnf_base": 0.01, "dnf_chaos": 0.18, "dnf_cons": 0.02, "dnf_rel": 0.05, "equip_weight": 0.85, "finish_noise": 8.5, "major_penalty": [14.0, 29.0], "minor_penalty": [6.0, 12.0], "mistake_scale": 10.0, "p_major_base": 0.06, "p_minor_base": 0.15, "pace_noise": 4.0, "race_day_init_sigma": 2.0, "race_day_reversion": 0.55, "race_day_stage_sigma": 3.0, "winner_pool": 6}, "trucks": {"clutch_weight": 0.12, "dnf_base": 0.01, "dnf_chaos": 0.18, "dnf_cons": 0.02, "dnf_rel": 0.05, "equip_weight": 0.92, "finish_noise": 8.0, "major_penalty": [10.0, 25.0], "minor_penalty": [4.0, 8.0], "mistake_scale": 8.0, "p_major_base": 0.06, "p_minor_base": 0.15, "pace_noise": 3.8, "race_day_init_sigma": 2.0, "race_day_reversion": 0.55, "race_day_stage_sigma": 3.0, "winner_pool": 4}}, "teams": {"arca": [{"id": "arca_t15", "name": "ACR Motorsports"}, {"id": "arca_t18", "name": "Bill McAnally Racing"}, {"id": "arca_t8", "name": "Brad Smith Motorsports"}, {"id": "arca_t1", "name": "CR7 Motorsports"}, {"id": "arca_t9", "name": "Central Coast Racing"}, {"id": "arca_t13", "name": "Clubb Racing Inc."}, {"id": "arca_t5", "name": "Fast Track Racing"}, {"id": "arca_t6", "name": "Joe Gibbs Racing"}, {"id": "arca_t11", "name": "KLAS Motorsports"}, {"id": "arca_t10", "name": "Kennealy Keller Motorsports"}, {"id": "arca_t2", "name": "Maples Motorsports"}, {"id": "arca_t7", "name": "Nitro Motorsports"}, {"id": "arca_t12", "name": "Pinnacle Racing Group"}, {"id": "arca_t16", "name": "Rette Jones Racing"}, {"id": "arca_t3", "name": "Rise Racing"}, {"id": "arca_t17", "name": "SPS Racing"}, {"id": "arca_t14", "name": "Tim Richmond Racing"}], "cup": [{"id": "cup_t6", "name": "23XI"}, {"id": "cup_t11", "name": "FRM"}, {"id": "cup_t8", "name": "HAAS"}, {"id": "cup_t3", "name": "HMS"}, {"id": "cup_t4", "name": "HYAK"}, {"id": "cup_t1", "name": "JGR"}, {"id": "cup_t9", "name": "KAULIG"}, {"id": "cup_t7", "name": "LMC"}, {"id": "cup_t5", "name": "PENSKE"}, {"id": "cup_t2", "name": "RCR"}, {"id": "cup_t12", "name": "RFK"}, {"id": "cup_t13", "name": "RWR"}, {"id": "cup_t15", "name": "SPIRE"}, {"id": "cup_t10", "name": "TH"}, {"id": "cup_t14", "name": "WBR"}], "oreilly": [{"id": "oreilly_t19", "name": "AM Racing"}, {"id": "oreilly_t5", "name": "Alpha Prime Racing"}, {"id": "oreilly_t6", "name": "Big Machine Racing"}, {"id": "oreilly_t7", "name": "DGM Racing"}, {"id": "oreilly_t4", "name": "Hass Factory Team"}, {"id": "oreilly_t2", "name": "Hendrick Motorsports"}, {"id": "oreilly_t15", "name": "Hettinger Racing"}, {"id": "oreilly_t3", "name": "JR Motorsports"}, {"id": "oreilly_t8", "name": "Jeremy Clements Racing"}, {"id": "oreilly_t16", "name": "Joe Gibbs Racing"}, {"id": "oreilly_t18", "name": "Joey Gase Motorsports"}, {"id": "oreilly_t9", "name": "Jordan Anderson Racing"}, {"id": "oreilly_t20", "name": "Mike Harmon Racing"}, {"id": "oreilly_t10", "name": "Peterson Racing"}, {"id": "oreilly_t11", "name": "RSS Racing"}, {"id": "oreilly_t1", "name": "Richard Childress Racing"}, {"id": "oreilly_t12", "name": "SS-Green Light Racing"}, {"id": "oreilly_t17", "name": "Sam Hunt Racing"}, {"id": "oreilly_t13", "name": "Viking Motorsports"}, {"id": "oreilly_t14", "name": "Young\u0027s Motorsports"}], "trucks": [{"id": "truck_t2", "name": "CR7 Motorsports"}, {"id": "truck_t13", "name": "Costner Motorsports"}, {"id": "truck_t3", "name": "Freedom Racing Enterprises"}, {"id": "truck_t8", "name": "Front Row Motorsports"}, {"id": "truck_t12", "name": "Halmar Friesen Racing"}, {"id": "truck_t14", "name": "Hill Motorsports"}, {"id": "truck_t11", "name": "Kaulig Racing"}, {"id": "truck_t4", "name": "McAnally-Hilgemann Racing"}, {"id": "truck_t5", "name": "Niece Motorsports"}, {"id": "truck_t6", "name": "Rackley W.A.R."}, {"id": "truck_t7", "name": "Spire Motorsports"}, {"id": "truck_t15", "name": "TC Motorsports"}, {"id": "truck_t9", "name": "Team Reaume"}, {"id": "truck_t10", "name": "ThorSport Racing"}, {"id": "truck_t1", "name": "Tricon Garage"}]}}</script>
+
+<footer class="page-footer">Racing Manager · test · Changes save automatically</footer></main></div>
+<script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.js" defer></script><script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.js" defer></script></body></html>

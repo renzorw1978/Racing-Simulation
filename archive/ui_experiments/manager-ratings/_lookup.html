@@ -1,0 +1,9 @@
+<div class="lookup" data-lookup>
+  <section class="lookup-preview" aria-label="Selected {{ 'driver' if view=='drivers' else 'team' }} preview">
+    <div><div class="eyebrow">{{ 'DRIVER' if view=='drivers' else 'TEAM' }} SPOTLIGHT</div><h2 data-lookup-name>{{ lookup_rows[0][lookup_columns[0]] if lookup_rows else 'No entries' }}</h2><p>Hover or focus a row to compare. Select a name to open its profile.</p></div>
+    <dl data-lookup-stats></dl>
+  </section>
+  <div class="lookup-toolbar"><h3>{{ 'Driver' if view=='drivers' else 'Team' }} directory <span data-lookup-count>{{ lookup_rows|length }}</span></h3><label>Search<input type="search" data-lookup-search placeholder="{{ 'Driver or team' if view=='drivers' else 'Team name' }}"></label></div>
+  <div class="lookup-table">{{ table(lookup_rows,lookup_columns) }}</div>
+  <p class="lookup-note">Click column headings to sort. {{ 'Overall ratings use stars; specific ratings use A+–F grades. Free-agent potential remains unknown.' if world.game_mode=='manager' else 'All ratings and season statistics are shown.' }}</p>
+</div>

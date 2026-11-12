@@ -1,0 +1,408 @@
+{
+  "atlanta": {
+    "name": "EchoPark Speedway",
+    "racing_way_ids": [
+      -288853230
+    ],
+    "pit_way_ids": [
+      288853232
+    ],
+    "finish": [
+      33.3851007,
+      -84.3165609
+    ],
+    "track_width": 46,
+    "reviewed": false
+  },
+  "phoenix": {
+    "name": "Phoenix",
+    "racing_way_ids": [
+      -29333335
+    ],
+    "pit_way_ids": [
+      116681635
+    ],
+    "finish": [
+      33.3750146,
+      -112.3131531
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "las_vegas": {
+    "name": "Las Vegas",
+    "racing_way_ids": [
+      -1548033196,
+      -27545411,
+      -1548033195
+    ],
+    "pit_way_ids": [
+      1548033197
+    ],
+    "finish": [
+      36.2717691,
+      -115.0144791
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "kansas": {
+    "name": "Kansas",
+    "racing_way_ids": [
+      -37552701
+    ],
+    "pit_way_ids": [
+      42240617
+    ],
+    "finish": [
+      39.1141993,
+      -94.8334091
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "talladega": {
+    "name": "Talladega",
+    "racing_way_ids": [
+      532106116,
+      8835825,
+      426163860,
+      426163859
+    ],
+    "pit_way_ids": [
+      116792873
+    ],
+    "finish": [
+      33.5675159,
+      -86.0706227
+    ],
+    "track_width": 46,
+    "reviewed": false
+  },
+  "texas": {
+    "name": "Texas",
+    "racing_way_ids": [
+      -489172062,
+      -261968503,
+      -104503520,
+      -261968504,
+      -489172989,
+      -261968502,
+      -261968505
+    ],
+    "pit_way_ids": [
+      104503569
+    ],
+    "finish": [
+      33.0376374,
+      -97.2834377
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "nashville": {
+    "name": "Nashville",
+    "racing_way_ids": [
+      -185563917
+    ],
+    "pit_way_ids": [
+      358925177
+    ],
+    "finish": [
+      36.0487863,
+      -86.4078813
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "michigan": {
+    "name": "Michigan",
+    "racing_way_ids": [
+      -205025109
+    ],
+    "pit_way_ids": [
+      205025116
+    ],
+    "finish": [
+      42.0705489,
+      -84.2429011
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "pocono": {
+    "name": "Pocono",
+    "racing_way_ids": [
+      -109767460
+    ],
+    "pit_way_ids": [
+      563465040
+    ],
+    "finish": [
+      41.0524343,
+      -75.5100597
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "chicagoland": {
+    "name": "Chicagoland",
+    "racing_way_ids": [
+      -33119599
+    ],
+    "pit_way_ids": [],
+    "finish": [
+      41.4710047,
+      -88.0551344
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "n_wilkesboro": {
+    "name": "North Wilkesboro",
+    "racing_way_ids": [
+      -18928710
+    ],
+    "pit_way_ids": [
+      377180179
+    ],
+    "finish": [
+      36.1440209,
+      -81.0726841
+    ],
+    "track_width": 34,
+    "reviewed": false
+  },
+  "indianapolis": {
+    "name": "Indianapolis",
+    "racing_way_ids": [
+      -588780351,
+      -588780347,
+      -588780345,
+      -588780343,
+      -588780332,
+      -588780335,
+      -588780334,
+      -588780333,
+      -51308226,
+      -588780349
+    ],
+    "pit_way_ids": [
+      588780287
+    ],
+    "finish": [
+      39.7973325,
+      -86.2388201
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "iowa": {
+    "name": "Iowa",
+    "racing_way_ids": [
+      -119238784
+    ],
+    "pit_way_ids": [
+      920711271
+    ],
+    "finish": [
+      41.6726361,
+      -93.0118619
+    ],
+    "track_width": 34,
+    "reviewed": false
+  },
+  "richmond": {
+    "name": "Richmond",
+    "racing_way_ids": [
+      -452377300
+    ],
+    "pit_way_ids": [
+      452377296
+    ],
+    "finish": [
+      37.5913317,
+      -77.4203781
+    ],
+    "track_width": 34,
+    "reviewed": false
+  },
+  "n_hampshire": {
+    "name": "New Hampshire",
+    "racing_way_ids": [
+      -766389945,
+      -60096117,
+      -766389942,
+      -766389943,
+      -766389944
+    ],
+    "pit_way_ids": [
+      78277613
+    ],
+    "finish": [
+      43.3632849,
+      -71.4616424
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "wwtr": {
+    "name": "World Wide Technology",
+    "racing_way_ids": [
+      1015873403,
+      180008394,
+      1015873402
+    ],
+    "pit_way_ids": [
+      585157405
+    ],
+    "finish": [
+      38.6545366,
+      -90.1363313
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "homestead": {
+    "name": "Homestead-Miami",
+    "racing_way_ids": [
+      1146967011,
+      108159182,
+      1146967012,
+      1146967009,
+      1146967010
+    ],
+    "pit_way_ids": [
+      1328685646
+    ],
+    "finish": [
+      25.4524005,
+      -80.4119527
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "rockingham": {
+    "name": "Rockingham",
+    "racing_way_ids": [
+      -245545526
+    ],
+    "pit_way_ids": [
+      245545512
+    ],
+    "finish": [
+      34.9733224,
+      -79.6088821
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "dover": {
+    "name": "Dover",
+    "racing_way_ids": [
+      -350676133
+    ],
+    "pit_way_ids": [
+      395874675
+    ],
+    "finish": [
+      39.1880141,
+      -75.5283923
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "irp": {
+    "name": "Indianapolis Raceway Park",
+    "racing_way_ids": [
+      -123830268
+    ],
+    "pit_way_ids": [
+      531132316
+    ],
+    "finish": [
+      39.8139043,
+      -86.3413361
+    ],
+    "track_width": 34,
+    "reviewed": false
+  },
+  "toledo": {
+    "name": "Toledo",
+    "racing_way_ids": [
+      -38457646
+    ],
+    "pit_way_ids": [],
+    "finish": [
+      41.7162227,
+      -83.5113282
+    ],
+    "track_width": 34,
+    "reviewed": false
+  },
+  "berlin": {
+    "name": "Berlin",
+    "racing_way_ids": [
+      -326979152
+    ],
+    "pit_way_ids": [],
+    "finish": [
+      43.0347725,
+      -85.8358622
+    ],
+    "track_width": 34,
+    "reviewed": false
+  },
+  "elko": {
+    "name": "Elko",
+    "racing_way_ids": [
+      -68113366
+    ],
+    "pit_way_ids": [],
+    "finish": [
+      44.5685879,
+      -93.3309981
+    ],
+    "track_width": 34,
+    "reviewed": false
+  },
+  "madison": {
+    "name": "Madison",
+    "racing_way_ids": [
+      -165561585
+    ],
+    "pit_way_ids": [],
+    "finish": [
+      42.9055429,
+      -89.3277946
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "duquoin": {
+    "name": "DuQuoin State Fairgrounds",
+    "racing_way_ids": [
+      -21973395
+    ],
+    "pit_way_ids": [],
+    "finish": [
+      37.9801393,
+      -89.2230287
+    ],
+    "track_width": 40,
+    "reviewed": false
+  },
+  "salem": {
+    "name": "Salem",
+    "racing_way_ids": [
+      -954060752
+    ],
+    "pit_way_ids": [],
+    "finish": [
+      38.5984914,
+      -86.1401035
+    ],
+    "track_width": 34,
+    "reviewed": false
+  }
+}

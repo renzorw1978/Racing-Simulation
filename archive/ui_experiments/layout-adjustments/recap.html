@@ -1,0 +1,214 @@
+
+
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offseason · Racing Manager</title><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/market.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dashboard.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.css"></head>
+<body><header class="topbar">
+  <a href="/" class="brand"><span class="brand-mark">R</span> RACING <b>MANAGER</b></a>
+  <span class="edition">2026 · MANAGER</span>
+  
+  <div class="header-controls">
+    <form method="get" action="/game/home">
+      <label class="sr-only" for="browse-series">Browse series</label>
+      <select id="browse-series" name="series" onchange="this.form.submit()">
+        <option value="cup" selected>Cup Series</option><option value="oreilly" >O&#39;Reilly Series</option><option value="trucks" >Truck Series</option><option value="arca" >ARCA</option>
+      </select><noscript><button>View</button></noscript>
+    </form>
+    
+    <form method="post" action="/market-action" class="header-sim-form">
+      <input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="2">
+      <input type="hidden" name="action" value="simulate"><input type="hidden" name="return_page" value="offseason">
+      <input type="hidden" name="return_query" value="">
+      <button class="primary" disabled title="Race simulation resumes when the next season starts.">Simulate next week →</button>
+    </form>
+    
+  </div>
+  
+</header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="eyebrow">YOUR CAREER</div>
+  <nav aria-label="Main navigation">
+    
+    
+    
+    <a class="" href="/game/home?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>Home</a>
+    
+    
+    
+    <a class="" href="/game/team?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4"/></svg>My Team</a>
+    
+    
+    
+    <a class="" href="/game/competition?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3M8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 13v6M7 21h10M9 19h6"/></svg>Competition</a>
+    
+    
+    
+    <a class="" href="/game/news?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4V3M8 7h8M8 11h8M8 15h4M8 18h8"/></svg>News</a>
+    
+    
+    
+    <a class="" href="/game/history?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11h4v10M10 21V3h4v18M16 21V7h4v14"/></svg>History</a>
+    
+    
+    
+    <a class="" href="/game/office?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3V7M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></svg>Owner’s Office</a>
+    
+    
+    
+    <a class="" href="/game/career?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4V3M8 3v6h8V3M8 21v-7h8v7"/></svg>Career &amp; saves</a>
+    
+  </nav>
+  <div class="sidebar-footer"><small>test</small><p>Offseason Complete</p>
+    <form method="post" action="/market-action" class="action-form">
+      <input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="2">
+      <input type="hidden" name="action" value="save"><input type="hidden" name="return_page" value="offseason"><button>Save career</button>
+    </form><small>Game actions autosave.</small>
+  </div>
+</aside>
+<main class="game-main">
+
+
+<div class="heading"><div><h1>Offseason recap</h1><p>Cup Series · Prepare for 2026</p></div><form method="post" action="/market-action" class="action-form action-start_season">
+<input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="2"><input type="hidden" name="action" value="start_season"><input type="hidden" name="return_page" value="offseason">
+<button class="primary" >Start new season →</button></form></div><a class="button" href="/game/office">Owner’s Office →</a>
+<div class="recap-grid offseason-recap section-gap">
+  
+  <section class="card padded"><h3>Global signings <small>30</small></h3>
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Driver <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Team <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class=" " data-sort-value="Driver 0">
+Driver 0</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 1">
+Driver 1</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 2">
+Driver 2</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 3">
+Driver 3</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 4">
+Driver 4</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 5">
+Driver 5</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 6">
+Driver 6</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 7">
+Driver 7</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 8">
+Driver 8</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 9">
+Driver 9</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 10">
+Driver 10</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 11">
+Driver 11</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 12">
+Driver 12</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 13">
+Driver 13</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 14">
+Driver 14</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 15">
+Driver 15</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 16">
+Driver 16</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 17">
+Driver 17</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 18">
+Driver 18</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 19">
+Driver 19</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 20">
+Driver 20</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 21">
+Driver 21</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 22">
+Driver 22</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 23">
+Driver 23</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 24">
+Driver 24</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 25">
+Driver 25</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 26">
+Driver 26</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 27">
+Driver 27</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 28">
+Driver 28</td><td class=" " data-sort-value="Example team">
+Example team</td></tr><tr class=""><td class=" " data-sort-value="Driver 29">
+Driver 29</td><td class=" " data-sort-value="Example team">
+Example team</td></tr></tbody></table></div>
+</section>
+  
+  <section class="card padded"><h3>Rookie additions <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  
+  <section class="card padded"><h3>Driver progression <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Retirements <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Expired contracts <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Re-signings <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Sponsor renewals <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Expired sponsors <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>New sponsors <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Budgets <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Prize money <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Charter values <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Charter sales <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Charter leases <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+  
+  
+  <section class="card padded"><h3>Expired leases <small>0</small></h3>
+<p class="empty-state">Nothing to show yet.</p></section>
+  
+</div>
+
+<footer class="page-footer">Racing Manager · test · Changes save automatically</footer></main></div>
+<script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.js" defer></script><script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.js" defer></script></body></html>

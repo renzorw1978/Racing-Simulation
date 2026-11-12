@@ -1,0 +1,12 @@
+{
+  "id": "kansas",
+  "name": "Kansas",
+  "view_box": [0, 0, 800, 430],
+  "racing_line": [[400, 340], [560, 330], [650, 280], [690, 210], [650, 135], [560, 90], [240, 90], [150, 135], [110, 210], [150, 280], [240, 330], [400, 340]],
+  "pit_lane": [[590, 305], [540, 285], [260, 285], [210, 305]],
+  "track_width": 30,
+  "lane_spacing": 8,
+  "label": [400, 190],
+  "source": {"provider": "Custom", "attribution": "Original example geometry", "license": "CC0-1.0"},
+  "notes": "Fictional example points, not an accurate Kansas map. Copy to kansas.json, edit the geometry, then register in manifest.json."
+}

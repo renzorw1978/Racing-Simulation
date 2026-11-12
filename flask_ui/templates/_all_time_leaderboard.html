@@ -1,0 +1,16 @@
+<h2>{{ state.series_name }} · All-time leaderboard</h2>
+<p>Recorded career stats, including the current season and retired drivers. Championships count completed seasons only.</p>
+<form method="get" action="{{ url_for('screen',page='history') }}#all-time-leaderboard" class="leaderboard-controls">
+  <label for="leaderboard-series">Series<select id="leaderboard-series" name="series">
+    {% for sid,s in world.series_states.items() %}<option value="{{ sid }}" {{ 'selected' if sid==series }}>{{ s.series_name }}</option>{% endfor %}
+  </select></label>
+  <label for="leaderboard-stat">Rank by<select id="leaderboard-stat" name="stat">
+    {% for stat in leaderboard_stats %}<option value="{{ stat }}" {{ 'selected' if stat==leaderboard_stat }}>{{ stat }}</option>{% endfor %}
+  </select></label>
+  <button type="submit">Update rankings</button>
+</form>
+<p>Ranks follow {{ leaderboard_stat|lower }}{% if leaderboard_stat in ['Avg finish','DNFs','DNF %'] %} (lowest first){% else %} (highest first){% endif %}; ties share a rank. Rates use all recorded starts, with no minimum. Click any column heading to sort.</p>
+{% if leaderboard %}
+{{ table(leaderboard,['Rank','Driver'] + leaderboard_stats|list,sid=series,driver_view='career') }}
+<p class="muted">A dash means a stat is unavailable in an older save. Average finish is weighted by starts. Percentages run from 0 to 100.</p>
+{% else %}<p class="empty-state">No recorded starts in this series yet. Simulate a race to start the leaderboard.</p>{% endif %}

@@ -1,0 +1,10 @@
+<div class="recap-grid offseason-recap section-gap">
+  {% for key,label in [('global_signings','Global signings'),('rookies_added','Rookie additions')] %}
+  <section class="card padded"><h3>{{ label }} <small>{{ summary.get(key,[])|length }}</small></h3>{{ table(summary.get(key,[])) }}</section>
+  {% endfor %}
+  {% for key,label in [('progression','Driver progression'),('retired','Retirements'),('expired_contracts','Expired contracts'),('re_signings','Re-signings'),('sponsor_renewed','Sponsor renewals'),('sponsor_expired','Expired sponsors'),('sponsor_new_signings','New sponsors'),('budgets','Budgets'),('prize_money','Prize money'),('charter_values','Charter values'),('charter_sales','Charter sales'),('charter_leases','Charter leases'),('charter_lease_expirations','Expired leases')] %}
+  {% if series=='cup' or key not in ['charter_values','charter_sales','charter_leases','charter_lease_expirations'] %}
+  {% set records=summary.get('series',{}).get(series,{}).get(key,[]) %}
+  <section class="card padded {{ 'recap-wide' if key=='progression' else '' }}"><h3>{{ label }} <small>{{ records|length }}</small></h3>{{ table(records) }}</section>
+  {% endif %}{% endfor %}
+</div>

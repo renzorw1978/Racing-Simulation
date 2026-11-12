@@ -1,0 +1,33 @@
+driver_id,first_name,last_name,team_id,team_name,organization,car_number,equipment,reliability,intermediate,short_intermediate,short,road,speedway,super,consistency,aggression,clutch,age,potential,peak_age_start,peak_age_end,dev_rate,contract_years,marketability,fan_popularity,brand_fit
+arca_d1,Jason,Kitzmiller,arca_t1,CR7_97,CR7 Motorsports,97,85,84,46,51,53,50,45,52,51,65,51,53,55,33,42,1,2,57,73,91
+arca_d2,Michael,Maples,arca_t2,Maples_99,Maples Motorsports,99,80,80,43,45,46,46,41,42,46,63,40,63,56,33,42,1,4,66,84,57
+arca_d3,Austin,Vaughn,arca_t2,Maples_19,Maples Motorsports,19,80,80,40,42,37,36,35,34,35,61,35,18,58,33,42,1,1,51,57,62
+arca_d4,Tony,Cosentino,arca_t2,Maples_1,Maples Motorsports,1,80,80,48,52,55,49,44,50,50,69,40,38,59,33,42,1,2,72,82,56
+arca_d5,Ryan,Vargas,arca_t2,Maples_91,Maples Motorsports,91,80,80,50,51,53,54,53,46,52,60,50,26,61,33,42,1,1,74,69,94
+arca_d6,Bobby Dale,Earnhardt,arca_t3,Rise_89,Rise Racing,89,70,68,49,45,47,38,37,53,41,71,36,39,51,33,42,1,2,88,77,81
+arca_d7,Takuma,Koga,arca_t5,Fast_12,Fast Track Racing,12,76,76,47,50,43,41,42,48,44,70,35,49,46,33,42,1,2,85,55,81
+arca_d8,Presley,Sorah,arca_t5,Fast_9,Fast Track Racing,9,76,76,46,45,44,36,43,44,40,65,35,23,50,33,42,1,1,79,60,99
+arca_d9,Ed,Pompa,arca_t5,Fast_10,Fast Track Racing,10,76,76,45,46,49,46,47,49,44,62,42,64,55,33,42,1,2,52,71,72
+arca_d10,Bryce,Haugeberg,arca_t5,Fast_11,Fast Track Racing,11,76,76,46,43,47,44,45,46,45,60,43,23,55,33,42,1,1,57,55,63
+arca_d11,Max,Reaves,arca_t6,Joe_18,Joe Gibbs Racing,18,99,99,47,54,55,45,43,41,46,66,52,16,65,33,42,2,1,54,98,99
+arca_d12,Wesley,Slimp,arca_t7,Nitro_90,Nitro Motorsports,90,99,99,44,43,42,55,42,40,45,60,40,24,59,33,42,1,1,75,97,93
+arca_d13,Jake,Finch,arca_t7,Nitro_15,Nitro Motorsports,15,99,99,50,45,46,46,48,49,50,63,49,21,61,33,42,1,1,93,79,71
+arca_d14,Jake,Bollman,arca_t7,Nitro_20,Nitro Motorsports,20,99,99,51,51,49,44,50,50,51,63,50,19,67,33,42,1,1,78,56,79
+arca_d15,Gavan,Boschele,arca_t7,Nitro_25,Nitro Motorsports,25,99,99,49,49,48,45,45,43,45,65,47,18,66,33,42,2,1,79,53,51
+arca_d16,Isabella,Robusto,arca_t7,Nitro_55,Nitro Motorsports,55,99,99,53,54,55,52,50,44,46,58,43,22,60,33,42,1,1,65,98,72
+arca_d17,Thomas,Annunziata,arca_t7,Nitro_70,Nitro Motorsports,70,99,99,55,56,57,60,51,53,55,67,53,21,72,33,42,1,1,56,62,52
+arca_d18,Brad,Smith,arca_t8,Brad_48,Brad Smith Motorsports,48,69,68,37,40,37,36,35,33,37,60,32,58,40,33,42,1,2,78,82,63
+arca_d19,Taylor,Reimer,arca_t9,Central_13,Central Coast Racing,13,77,76,46,47,49,43,44,48,47,64,44,27,55,33,42,1,1,53,58,68
+arca_d20,Robbie,Kennealy,arca_t10,Kennealy_41,Kennealy Keller Motorsports,41,79,79,48,46,45,42,43,45,49,67,45,20,59,33,42,1,1,89,92,64
+arca_d21,Andy,Jankowiak,arca_t11,KLAS_71,KLAS Motorsports,71,79,79,44,45,46,45,45,46,50,63,43,38,55,33,42,1,1,94,99,99
+arca_d22,Carson,Brown,arca_t12,Pinnacle_28,Pinnacle Racing Group,28,98,98,57,58,56,54,47,45,64,70,54,18,76,33,42,3,1,86,74,71
+arca_d23,Tristan,McKee,arca_t12,Pinnacle_77,Pinnacle Racing Group,77,98,98,56,58,58,56,49,46,65,71,57,16,79,33,42,3,1,65,96,89
+arca_d24,Alex,Clubb,arca_t13,Clubb_03,Clubb Racing Inc.,3,64,65,47,45,45,43,46,47,43,62,43,35,55,33,42,1,1,58,90,54
+arca_d25,Logan,Misuraca,arca_t13,Clubb_86,Clubb Racing Inc.,86,64,65,41,43,44,40,41,44,47,61,40,27,55,33,42,1,1,85,62,74
+arca_d26,Tim,Richmond,arca_t14,Tim_27,Tim Richmond Racing,27,60,60,45,46,46,44,45,46,47,62,44,28,53,33,42,1,1,83,57,82
+arca_d27,Isaac,Kitzmiller,arca_t15,ACR_79,ACR Motorsports,79,81,81,47,48,48,45,46,50,52,64,45,17,73,33,42,3,1,84,92,68
+arca_d28,Cleetus,McFarland,arca_t16,Rette_30,Rette Jones Racing,30,90,90,38,37,34,31,32,44,31,60,36,31,53,33,42,1,1,68,61,82
+arca_d29,Kole,Raz,arca_t16,Rette_76,Rette Jones Racing,76,90,90,44,45,45,43,44,49,45,62,46,23,55,33,42,1,1,95,90,71
+arca_d30,Daniel,Dye,arca_t17,SPS_24,SPS Racing,24,82,82,56,57,59,53,58,59,57,97,56,23,66,33,42,2,1,78,91,72
+arca_d31,Hailie,Deegan,arca_t18,Bill_16,Bill McAnally Racing,16,92,92,51,51,52,45,46,53,51,69,48,25,58,33,42,1,1,90,88,54
+arca_d32,Mason,Massey,arca_t18,Bill_81,Bill McAnally Racing,81,92,92,50,51,51,47,49,52,52,67,47,29,57,33,42,1,1,80,50,84

@@ -1,0 +1,673 @@
+Renzo Rodriguez
+
+Ideas
+    creating a simple HTML data driven game
+    rating system
+        track type
+            - short
+            - mile oval
+            - intermediate
+            - road course
+            - superspeedway
+        agression
+            - dnfs by crash?
+        consistency
+            - std dev of lap times
+            - speed throughout the race
+        qualifying
+        potential
+        abilities
+    silly season
+        - drivers go from one team to another
+    drivers
+        - individual motivations
+            - contract
+            - team success
+        - individual rivalries
+        - individual abilities
+    car/team
+        - star system
+            - better car better lap times
+        - average pit times
+        - consistency
+        - mechanical dnfs
+        - team abilities
+    crew chief
+        - strategy
+        - boosts
+    contracts
+        - year by year contract
+        - depending on team success and driver motivations
+    track
+        - chaos
+        - other stuff
+
+Steps
+    build a core
+        - press button
+        - sim race
+        - print finish
+        - update standings
+        keep ratings simple for now
+        add teams
+        track model
+        race sim
+        season
+        the main function
+    season structure
+
+Day-1
+    built a core
+    driver.py
+        - individual ratings for a driver
+    team.py
+        - individual ratings for a team
+        - includes drivers the team has
+    season_state.py
+        - a place to hold everything within a season
+    race_sim.py
+        - simulates a race
+        - creates a score system
+        - based on ratings and randomness
+        - dnfs based on that same principle
+        - stores lists of order, dnfs, and score, and track id
+        - function returns those lists
+    season.py
+        - applys RaceResult() (race_sim function) to the season
+        - updates standings and stats
+    created a program to run 4 races
+    print out the previous race
+    print results
+    Next Step:
+        36? race season
+        save load states
+        putting csvs in the files
+        game menu
+
+Day-2
+    created a save-load ability
+    save_load.py
+        allows every json to get put into a dict and taken from a dict
+        can save and load from those paths and dict
+        dumps the json into a file that saves all the data
+    modified the main function
+    understands the json and their purpose in folder
+    loaders.py
+        loads the json files
+        loads the tracks and puts them in a dict of id, track
+        loads the schedule and puts it into a tuple of year, schedule (list)
+        loads roster from a csv and returns a tuple of dict of id, driver and dict of id, track
+        loads the league by calling all of these methods and calling SeasonState
+    Next Step:
+        36? race season
+        making csvs
+        game menu
+
+Day-3
+    tested the save-load ability
+    saves it into a json
+    modified the main function entirely
+        allows you to choose a roster file
+        list out save slots
+        choose from save slots
+        loads and starts new save
+        modified the main menu to reflect that
+    added the ability to see the previous results
+        race_history
+    added the record to be able to see the last race
+    copied and pasted chatgpt code into app.py
+        understand it
+        make it your own
+        change it up bc you know what you want
+    added the stats to line up
+    now adding more of the simmy stuff
+    driver team profile view
+        previous finishes
+    put it on the site seeing tabs and historical driver finishes
+    team history and performance
+    driver history and performance
+    ability to see previous races
+    Next Step:
+        multi season
+        simulation stuff
+        new team?
+        roster moves
+        sponsor stuff
+        behind the scenes things
+        live races?
+        stages
+    Problems:
+        moving from one race to another in the previous races tabs
+        trying to run a 37th race
+
+Day-4
+    added tab calculating the driver pts and standing pos in a given week
+    rearranged things on the website
+    attempted to add stages
+    Next Step:
+        fixing stages
+    Problems:
+        adding stages
+        too many dnfs
+        no parity
+        avg finish is wacky
+
+Day-5
+    attempt to fix stages
+    fixed stages
+    added stage position finishes
+    fixed the points system with it
+    fixed the dnfs issue?
+    attempted to fix the no parity
+    attempted to fix the avg finish being wacky
+    fixed those issues
+    made it extremely complicated
+    need to review it before doing anything silly
+    now it runs almost perfectly fine
+    Problems:
+        me
+    Next Step:
+        development/regression
+        contracts
+        multi season
+
+Day-6
+    added more analytical things
+    i am sure i have fixed everything
+    modified ratings
+    Problems:
+        none
+    Next Step:
+        multi season
+        development/regression
+        contracts
+
+Day-7
+    did the development stuff
+        sees age
+        changes the individual rating randomly
+        based on dev rate, age vs peak, and rating
+    check if the values are whole numbers
+    added the attributes to save load
+    added the attributes to the loaders
+    working on offseason stuff
+        ideas for offseason
+        new schedule
+        silly season contracts (probably midseason)
+        retirements
+        rookie generation
+        team upgrades/regression
+        sponsorship signing changes
+    what you would need to make it better
+        resign logic
+        replacement logic
+        team preference
+    development works
+    offseason works
+    moves from one season to another in the website
+    added files to encorporate a new seasons
+    Problems:
+        signing/resigning does not function yet
+        development is both slow and ineffective in the scheme of things
+        needs to up consistency?
+        general ui stuff
+        historical stats
+        instead of going to race 36 and immediately going into offseason
+            click a button to go to offseason
+        herbst is the best development driver? no
+    Next Step:
+        refine the Problems
+        resigning
+        number switches?
+        add numbers to drivers
+        free agent pool
+        maybe a playable simulation
+        more track types
+
+Day-7.5
+    fixed load/save
+    fixed most of the ui stuff
+        going from season to complete to offseason phase
+    fixed signing/resigning
+    fixed development (will need more refining and analysis)
+    Problems:
+        season complete -> free agency / contracts no table
+    Next Step:
+        logic in signing resigning
+        add contract length to csv
+        numbers
+        track types
+
+Day-8
+    fixed free agency / contracts table
+    added more track types
+    made overalls for those track types
+    need to fix the overall calculation (dh is an 87)
+    fixed overall calculation (now dh is a 94)
+        Potential Problems:
+            see how it reacts to development
+            i know development is directly relation to overall
+            so now overall is technically 110% the true overall
+            so development can be messed up
+    added contract years to the csv (works)
+    market logic works splendid
+        drivers choose teams
+        teams choose drivers
+    need to refine it and make it a little bit more agressive
+        check seeds
+    Problems:
+        offseason the expiring contracts section updates in the summary
+            makes it so that the next seasons contracts are shown
+        too little drivers in the market (probable fix is adding fas)
+    Next Step:
+        numbers
+        sponsorship
+        free agent drivers
+
+Day-9
+    worked to fix market logic
+    fixed market logic where drivers can choose to stay and teams can choose to resign
+    worked on fixing thresholds based on performance and rating
+    market values to reward younger talents that are coming up in the series
+    free agent market is a little funky (kyle busch signing w FRM over PENSKE)
+    sponsorship plan:
+        sponsorships pay money to teams
+        teams use that money to develop
+        contracts are given out
+        driver marketability
+    added stuff for sponsorship
+    not finished
+    need to make a json of the sponsors and not a .py file
+    put the sponsorship stuff in offseason
+    sponsors do affect driver market
+    sponsors currently find a fit to a team
+    adds to the budget
+    sponsors have deal lengths
+    assign sponsors to teams for races
+    sponsors can renew their deal
+    it is put into 2 models
+    the deal itself and the sponsor
+    the sponsor_deal.py is more like the contract
+    the sponsor.py is more motivations
+    allowed for sponsors to be put into a csv and loaded
+    made a sponsor folder and csv
+    wrote some test sponsors to use
+    Problems:
+        free agent market (can work out kinks later)
+    Next Step:
+        get sponsors to pop up for the race history
+        continue writing the sponsor csv
+        numbers
+        free agents
+
+Day-10
+    added the ability to have sponsors in the game
+    they work where teams have the ability to sign new sponsors
+    need to work on
+        driver loyalty vs team loyalty (ex love's moving w gilliland)
+        teams will always sign w busch beer if it is avaliable (probably something to do with the expecations maybe)
+        maybe have the ability for sponsors to have random schedules
+            they are only popping up in sections
+            there is no randomness in it one sponsor will race for all their races w no gaps
+    they pop up and they do move around
+    attempted to add free agents
+    probably another function or something
+    added the ability to put in free agents
+    they are put into the free agents tab and can be signed by teams
+    Problems:
+        sponsorship stuff
+    Next Step:
+        fix the sponsorship stuff
+        numbers
+        randomly generate drivers
+
+Day-11
+    added retirements and randomly generated drivers
+    need to see more about how drivers react w sponsors and such
+    they pop up and do sign after year 1
+    they are able to be signed by teams
+    added them into the free agency pool
+    split up first names and last names to easily generate random drivers
+    made a csv of first names and last names
+    maybe genderize it?
+    Problems:
+        teams happy signing bad drivers bc they are younger
+    Next Step:
+        numbers
+
+Day-12
+    added a charter market
+    allows for teams to lease charters
+    allows for teams to sell charters
+    very 1.0 needs to be tested on
+    budget will have to be tested
+    charters now have to have values
+    but how will teams be able to sell off charters properly
+    added a budget decreaser per race (equip * relib * 75)
+    added a final standings reward for teams
+    Next Step:
+        tuning budget
+        adding a final results reward
+
+Day-13
+    modified the sponsor engine
+    allows for sponsors to not be in sections
+    allows now a flexible system
+    need to modify the csv
+    Next Step:
+        test the sponsors
+
+Day-14
+    modified the csv
+    fixed the loader to correlate with the csv
+    tested the sponsor program
+    theres an issue where some races are blank
+    Next Step:
+        fix the blank issue and find ways to test the budget
+
+Day-15
+    added multiple series
+    added a world driver market
+    added a world offseason
+    added a world season transition
+    it all works seamlessly
+    did the ratings for all series
+    modified the ids
+    the issue is having drivers move up
+    too often guys want to stay on a good team even if they have potential
+    sponsors need to be updated
+    budgets need to still be worked on
+    maybe a new ui?
+    make it look pretty
+    added a season results tab with a table of all drivers finishes
+    Problems:
+        resigning and development
+        moving up and down the ladder
+    Next Step:
+        fix the issues
+
+Day-16
+    fixed up the market analysis
+    tuned up drivers and their series_id
+    allowed drivers that already exist to have correct series_id
+    signing drivers on the team side is pretty solid
+    still drivers going from cup to arca maybe prevent that
+    Next Step:
+        get sponsors for all series
+
+Day-17
+    fixed up driver ids for sponsors
+    sponsors work
+    fixed market analysis
+    fixed sponsor analysis
+    Problems:
+        development
+        moving up and down
+    Next Step:
+        sponsors in lower series
+        development (more clutch and consistency dev)
+        lower series switching (allow guys to just be free agents)
+        guys should not go down to arca from cup
+
+Day-18
+    put the project in codex
+    allowed codex to fix charter issues
+    allowed codex to fix budget issues
+    allowed codex to fix sponsor issues
+    codex removed unnecessary code
+    added a new single player mode
+    looked at charter issues
+    Problems:
+        free agency logic (flatten percentages and crazy signings)
+    Next Step:
+        create more user interaction within the single player system
+        instead of sandbox mode make it like a commissioner mode
+
+Day-19
+    added a create a team
+    can create an expansion team with a number of drivers
+    teams manage money through sponsors and drivers
+    the user can develop the team as they wish
+    Next Step:
+        more team building aspects
+        add a postseason
+
+Day-20
+    added a chase
+    the option to go from full season versus chase
+    added a news feed
+    team HQ shows a projected season ending balance
+    Problems:
+        maybe have a more user friendly hub
+        allow the user to view the cutoff line
+        maybe add like a homepage or something
+        postseason is not mathmatically correct
+    Next Step:
+        fixing postseason number issues
+        maybe adding an elimination playoff option
+        a more user friendly hub
+        a homepage
+
+Day-21
+    revamped the entire ui
+    made it easier to move from page to page
+    Problems:
+        having to selected the leftover drivers
+        need to find a way to like have offseason weeks
+        where you can give a guy a contract and based on needs will take it
+    Next Step:
+        just adding more things to the ui
+        elimination playoff option
+        more in depth team building
+
+Day-22
+    elimination playoff option
+    moved around some pieces in the system
+    Problems:
+        team development
+        having selected free agents
+    Next Step:
+        in depth team building
+
+Day-23
+    figuring out offseason activities
+    attempting to add a 4 week offseason period
+    free agents can gague your teams performance and choose to sign
+    Problem:
+        offseason only works in year one
+    Next Step:
+        team building
+
+Day-24
+    resolved the offseason only working in year one
+    added a new raw dataset for the monte carlo analysis
+    made the offseason three weeks insted of four
+
+Day-25
+    added a single season mode
+    choice of what roster you want to run with
+    allowed the choice of roster selection
+    added the option for custom points formats
+    added the option to remove stage racing
+
+Day-26
+    added a mencs 2018 roster
+    added a mencs 2018 schedule
+    added the ability to adjust single race parameters
+
+Day-27
+    adjusted some ui things
+    maybe change from streamlit to fastapi or flask
+    changed to flask
+    Problems:
+        consistency through every page
+        more color throughout the game
+        make it look prettier and more organized
+    Next Step:
+        career stats
+        historical stats
+        multi series stats
+
+Day-29
+    removed some unnecessary code
+    adjusted the flask ui
+    made it look really good
+    it is not consistent
+    Problems:
+        keeping free agents in the end of season recap (0 point drivers)
+        historical recap needs to be uniform in size (4x4) also maybe drop downs to organize it better
+        historical recap also keeps free agents in the end of season recap
+        if i click on a driver link it links me to a dead link rather than going to the driver itself
+        maybe more color im not sure
+        overall round to the whole numbers
+    Next Step:
+        career stats
+        historical stats
+        multi series stats
+
+Day-30
+    removed free agents from end of season recap
+    historical recap is uniform in size
+    historical recap now has a dropdown
+    clicking on driver links now is not broken
+    rounded overall to whole numbers
+    added pretty dotted lines to it
+    Problems:
+        flatten team development
+        allow there to be less growth
+        more team spending
+        more growth on the cluth and consistency
+    
+Day-30.5
+    more growth on clutch and consistency
+    flattening team development led to more team spending
+    issue was getting 39 weeks of sponsorship for only a small amount of races
+    adjusted the team development to keep the mean consistent
+    Problems:
+        not enough movement
+
+Day-31
+    more growth on clutch and consistency
+    Problems:
+        too much growth
+        need to add more options to gain money
+        more team builder actions
+    Next Step:
+        team builder actions
+        analyze everything within the game
+
+Day-32
+    added an all time history table
+
+Day-33
+    added a single player mode
+    in testing right now
+    it is only a single race i will figure out what i need to do
+    created three maps
+    charlotte, daytona, darlington
+    tested them and asked to change up a few things
+    does basic actions like pit strategy and loosen vs tighten
+    does not seem variable in results
+    usually the same guys within
+    debris cautions
+    no stages yet
+    having random seeds rather than selecting them
+    an actual fluid pit road rather than just jumping to pit road
+    it works its just visually its kinda clunky
+    theres a lot to work on it
+    Next Step:
+        more randomness
+        adding it to the season
+        adding more and less information
+        fixing up the ui
+
+Day-34
+    made the cars recangular
+    added collision to the cars
+    made the timing better
+    still feels a bit choppy
+    double files work
+    problem is the cars teleport to the pit road
+    selecting caution laps?
+    no debris cautions
+    better ui it feels very offputting right now
+    it doesnt feel racey it feels more like cars in circles
+    tried to edit it around
+    still feels a bit weird
+    ill see how i can make it so that it looks racey
+    double file restarts need tweaking
+    it just doesnt feel right
+
+Day-35
+    reset the entire logic
+    now using entry apex exit paths
+    banking awareness
+    using runs and a live telemetry
+    it feels like it runs a lot smoother now. im liking what i have right now
+    created the choose rule
+    single file caution laps
+    made it so that it works for 36 cars and the full fields
+    make sure that cars all on the lead lap pit at the same time
+    and then lapped cars pit
+    stack up with much slower cars removing that
+    still needs a lot of work to make it right i feel like i need to have a full race
+    sometimes the game gets stuck
+    thats a debugging issue
+    track issues
+    bristol start finish line
+    chicagoland pit lane and start finish line
+    daytona pit road is not a straight line
+    echopark start finish line not center
+    homestead no pit lane and start finish line not center
+    indianapolis no pit lane and start finish line not center
+    iowa i think start finish line not center
+    kansas pit lane not straight and start finish line not center
+    vegas pit lane not straight and start finish line not center
+    martinsville pit road on the wrong side
+    michigan start finish line not center and pit road not big enough (starting and ending too late)
+    nashville start finish line not center
+    new hampshire good
+    north wilkesboro straights are not straight and the start finish line not center
+    phoenix start finish line not on the right place
+    pocono pit lane not long enough
+    richmond start finish line not center
+    talladega start finish line not in the right spot and pit road not straight
+    texas pit road not long enough starts late ends early start finish line not center
+    wwtr pit road doesnt go around and start finish line not in the center
+    i think a big help would be drivers a little more spread out during caution laps
+    
+Day-36
+    fixed some of the issues
+    updated a lot of the stackups
+    changed around teleporting to pit road
+    still need to work on the map pit road isnt straight
+    added more space during caution laps so they dont get stacked up
+    fixed many timing issues within the program
+    still timing issues when you come into pit it just like shoots down your time even if on track
+    need to compare lap times from one driver to real life so it can make sense with dropoff
+
+
+Main Goals
+    sponsors: (80%)
+        new sponsors
+        multi sponsors
+    team budgets: (70%)
+        how it affects seasons
+    charters: (55%)
+        unchartered teams
+        teams without budget sells charters
+    free agents: (80%)
+        lower series
+        random generation
+    news headlines: (50%)
+        based on what happens
+        storylines
+    team building: (0%)
+        crew chief
+        pit crew
+        engineer
+        development center
+        helps with all of those ratings
+    single player mode (50%)
+    pretty looking (60%)
+    

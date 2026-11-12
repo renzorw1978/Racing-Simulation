@@ -1,0 +1,9 @@
+{
+  "length": 12,
+  "width": 6,
+  "clearance": 1.5,
+  "palette": ["#92979d"],
+  "cars": {},
+  "teams": {},
+  "notes": "Colors use series:car-number keys. Dimensions are SVG map units and also define the live engine's on-track traffic boxes. Start a new race after dimension edits."
+}

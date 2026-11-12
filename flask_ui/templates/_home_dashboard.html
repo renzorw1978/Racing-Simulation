@@ -1,0 +1,31 @@
+<div class="heading"><div><div class="eyebrow">{{ state.series_name|upper }} · WEEK {{ [state.race_index+1,state.schedule|length]|min }} / {{ state.schedule|length }}</div><h1>{{ team.organization or team.name if team is defined and team_series==series else state.series_name+' headquarters' }}</h1><p>Team overview · {{ championship }}</p></div></div>
+{% if team is defined %}
+<div class="home-summary" aria-label="Team summary">
+  <span>Budget <strong>{{ team.current_budget|money }}</strong></span>
+  <span>Season projection <strong>{{ forecast.projected_budget|money }}</strong></span>
+  <span>Wins <strong>{{ roster|sum(attribute='Wins') }}</strong></span>
+  <span>Top 10s <strong>{{ roster|sum(attribute='Top 10') }}</strong></span>
+  <span>Cars <strong>{{ cars|length }}</strong></span>
+</div>
+{% endif %}
+<div class="home-dashboard">
+  <section class="card padded home-drivers">
+    {% if team is defined %}<h3>Your drivers</h3>{{ table(roster,['Driver','Position','Points','+/−','Wins','Top 5','Top 10','Avg finish'],sid=team_series) }}<a href="{{ url_for('screen',page='team',series=team_series) }}">Team HQ →</a>
+    {% else %}<h3>{{ state.series_name }} overview</h3><dl class="budget-lines"><dt>Championship</dt><dd>{{ championship }}</dd><dt>Completed weeks</dt><dd>{{ state.race_index }} / {{ state.schedule|length }}</dd><dt>Active drivers</dt><dd>{{ rows|length }}</dd></dl><a href="{{ url_for('screen',page='competition',series=series) }}">Competition →</a>{% endif %}
+  </section>
+  <section class="card padded race-card home-race">
+    <h3>{{ 'Next race' if world.phase=='season' else 'Next step' }}</h3>
+    {% if world.phase=='season' %}{% set track=state.current_track() %}<h2>{{ track.name if track else 'Series complete' if state.race_index>=state.schedule|length else 'Off week' }}</h2><p>{{ track.track_type|replace('_',' ')|title if track else 'Advance the world to the next week.' }}</p>
+    {% call action('simulate','Simulate next week →',true,world.all_series_complete()) %}{% if managed %}<label>Race approach<select name="strategy">{% for strategy in ['balanced','conservative','aggressive'] %}<option value="{{ strategy }}" {{ 'selected' if c.strategy==strategy }}>{{ strategy|title }}</option>{% endfor %}</select></label>{% endif %}{% endcall %}<small>Advances every series by one week. Automatically saved.</small>
+    {% else %}{% set target='season' if world.phase=='season_complete' else 'office' if world.phase=='offseason_decisions' else 'offseason' %}<h2>{{ world.phase|replace('_',' ')|title }}</h2><a class="button primary" href="{{ url_for('screen',page=target,series=series) }}">{{ 'Review season' if target=='season' else 'Build your roster' if target=='office' else 'Review offseason' }} →</a>{% endif %}
+  </section>
+  <section class="card padded home-standings">
+    <div class="two-columns standings-panels">{% for label,drivers in panels %}<div><h3>{{ label }}</h3>{{ table(drivers,['Position','Driver','Points','Status / gap'] if drivers and 'Status / gap' in drivers[0] else ['Position','Driver','Points','Gap'] if 'cutoff' in label else ['Position','Driver','Points','Gap'],true) }}</div>{% endfor %}</div>
+    <p>Gap is to the leader; cutoff gaps compare the last in and first out. Dashed lines mark the cutoff.</p><a href="{{ url_for('screen',page='competition',series=series) }}">Full standings →</a>
+  </section>
+  <section class="card padded home-latest"><h3>Latest race · Top 8</h3>{{ table(latest,['Finish','Driver','Points','DNF'],true) }}<a href="{{ url_for('screen',page='competition',series=series,view='races') }}">All results →</a></section>
+  {% if team is defined %}
+  <section class="card padded home-recent"><h3>Recent team results</h3>{{ table(recent_team,['Week','Track','Driver','Finish','DNF'],true,sid=team_series) }}</section>
+  <section class="card padded home-budget"><h3>Team finances</h3><dl class="budget-lines"><dt>Available budget</dt><dd>{{ team.current_budget|money }}</dd><dt>Projected season end</dt><dd class="{{ 'data-negative' if forecast.projected_budget < 0 else '' }}">{{ forecast.projected_budget|money }}</dd><dt>Contract years remaining</dt><dd>{% for row in roster %}{{ row.Driver }}: {{ row.Contract }}{% if not loop.last %}<br>{% endif %}{% endfor %}</dd></dl><a href="{{ url_for('screen',page='team',series=team_series) }}">Manage team →</a></section>
+  {% endif %}
+</div>

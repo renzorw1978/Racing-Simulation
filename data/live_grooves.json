@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "intermediate": {"name": "Three competitive grooves", "positions": [0.0, 0.5, 1.0], "gains": [0.12, 0.10, 0.08], "width": 0.22, "off_groove_loss": 0.38},
+    "speedway": {"name": "Three competitive grooves", "positions": [0.0, 0.5, 1.0], "gains": [0.12, 0.10, 0.08], "width": 0.22, "off_groove_loss": 0.38},
+    "short_intermediate": {"name": "Two preferred grooves", "positions": [0.0, 0.5], "gains": [0.14, 0.08], "width": 0.28, "off_groove_loss": 0.65},
+    "short": {"name": "Two preferred grooves", "positions": [0.0, 0.666667], "gains": [0.14, 0.08], "width": 0.24, "off_groove_loss": 0.65},
+    "super": {"name": "Draft-dependent grooves", "positions": [0.0, 0.5, 1.0], "gains": [0.0, 0.0, 0.0], "width": 0.45, "off_groove_loss": 0.04},
+    "superspeedway": {"name": "Draft-dependent grooves", "positions": [0.0, 0.5, 1.0], "gains": [0.0, 0.0, 0.0], "width": 0.45, "off_groove_loss": 0.04}
+  },
+  "tracks": {
+    "martinsville": {"name": "Bottom groove favored", "positions": [0.0], "gains": [0.18], "width": 0.42, "off_groove_loss": 1.4},
+    "bristol": {"name": "Two competitive grooves", "positions": [0.0, 0.666667], "gains": [0.12, 0.16], "width": 0.24, "off_groove_loss": 0.65}
+  }
+}

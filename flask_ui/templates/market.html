@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf }}"><title>Driver Market · Racing Manager</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='market.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='game.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='dashboard.css') }}">
+</head>
+<body>
+{% if live %}{% include '_header.html' %}<div class="app-shell">{% include '_sidebar.html' %}<main class="game-main market-page">{% include '_notifications.html' %}
+{% else %}<header class="topbar"><a href="/" class="brand"><span class="brand-mark">R</span> RACING <b>MANAGER</b></a><span class="edition">PRACTICE CAREER</span></header><main class="market-page">{% endif %}
+<div class="heading"><div><div class="eyebrow">OWNER’S OFFICE / OFFSEASON</div><h1>Driver Market</h1><p>Compare talent and build your next season’s roster.</p></div><div class="team-summary"><span id="team"></span><strong id="budget"></strong><small>Available team budget · <span id="open-seats"></span> open seats</small></div></div>
+<div class="toolbar market-tabs">{% if live %}<a href="{{ url_for('screen',page='office',series=series) }}">Cars</a>{% endif %}<span class="active-tab" aria-current="page">Driver market</span>{% if live %}<a href="{{ url_for('screen',page='office',series=series) }}#sponsors">Sponsors</a>{% endif %}<div class="week"><span id="week"></span><button id="advance" class="primary">Advance week →</button></div><button id="reset" class="quiet">{{ 'Owner’s Office' if live else 'Reset practice' }}</button></div>
+<div class="workspace">
+<section class="market">
+<section class="preview card" aria-label="Driver preview"><div class="preview-top"><div><div class="eyebrow">DRIVER SPOTLIGHT <span class="subtle">/ HOVER TO EXPLORE</span></div><h2 id="preview-name"></h2><p id="preview-meta"></p></div><div class="overall"><div id="preview-stars" class="stars"></div><small>Overall rating · Potential ?</small></div></div><div id="grades" class="grades"></div></section>
+<section class="card roster"><div class="roster-heading"><div><h3>Available talent <span id="count" class="count"></span></h3><small>Signing odds shown at the asking price for the selected term.</small></div><div class="filters"><input id="search" type="search" placeholder="Search drivers or teams" aria-label="Search drivers or teams"><select id="filter" aria-label="Filter market"><option value="all">All drivers</option><option value="available">Available</option><option value="signed">Signed</option></select></div></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable driver market"><table><thead><tr id="market-headers"></tr></thead><tbody id="drivers"></tbody></table><p id="empty" hidden>No drivers match your search.</p></div>
+<footer class="table-footer"><span><i class="dot"></i> All ratings shown · Scroll sideways for more · Click a heading to sort</span><span>Ratings A+–F</span></footer></section>
+</section>
+<aside class="card contract"><div class="eyebrow">YOUR NEXT SIGNING</div><h2>Contract offer</h2><p id="selected-name"></p><div id="contract-fields"><label for="years">Contract length</label><select id="years"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option></select><div class="amount-row"><label for="pay">Your offer</label><span id="percent"></span></div><input id="pay" type="range" min="75" max="125" step="5" value="100"><strong id="amount" class="amount"></strong><p id="asking" class="subtle"></p><div class="chance-box"><div>Likelihood of signing <b id="chance"></b></div><div class="track"><div id="chance-fill"></div></div><small id="pay-effect"></small></div></div><p id="offer-note" class="offer-note"></p><button id="offer" class="primary full">Submit offer →</button><p class="fine-print">Total upfront contract cost. Your budget is charged only if the driver signs. Offers are decided when you advance the week.</p><div class="seat-note" id="seats"></div></aside>
+</div>
+<section class="activity card"><h3>Market activity</h3><div id="activity"></div></section>
+<footer class="page-footer">{% if live %}Career driver market · Offers and decisions save automatically.{% else %}Practice career · Real simulation rules · Changes stay in this browser session and never touch your saved careers.{% endif %}</footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</main>{% if live %}</div>{% endif %}
+<script id="initial-data" type="application/json">{{ data | tojson }}</script><script src="{{ url_for('static', filename='market_sort.js') }}" defer></script><script src="{{ url_for('static', filename='market.js') }}" defer></script>
+{% if live %}<script src="{{ url_for('static',filename='game.js') }}" defer></script>{% endif %}</body></html>

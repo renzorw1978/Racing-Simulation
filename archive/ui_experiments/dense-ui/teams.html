@@ -1,0 +1,286 @@
+
+
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Competition · Racing Manager</title><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/market.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dashboard.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.css"></head>
+<body><header class="topbar">
+  <a href="/" class="brand"><span class="brand-mark">R</span> RACING <b>MANAGER</b></a>
+  <span class="edition">2026 · MANAGER</span>
+  
+  <div class="header-controls">
+    <form method="get" action="/game/home">
+      <label class="sr-only" for="browse-series">Browse series</label>
+      <select id="browse-series" name="series" onchange="this.form.submit()">
+        <option value="cup" selected>Cup Series</option><option value="oreilly" >O&#39;Reilly Series</option><option value="trucks" >Truck Series</option><option value="arca" >ARCA</option>
+      </select><noscript><button>View</button></noscript>
+    </form>
+    
+    <form method="post" action="/market-action" class="header-sim-form">
+      <input type="hidden" name="csrf" value="54f1a179481328f086d81b3b740f91d2187707515ebeb786"><input type="hidden" name="revision" value="2">
+      <input type="hidden" name="action" value="simulate"><input type="hidden" name="return_page" value="competition">
+      <input type="hidden" name="return_query" value="view=teams">
+      <button class="primary" title="Advance every series using your current race approach; progress saves automatically.">Simulate next week →</button>
+    </form>
+    
+  </div>
+  
+</header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="eyebrow">YOUR CAREER</div>
+  <nav aria-label="Main navigation">
+    
+    
+    
+    <a class="" href="/game/home?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>Home</a>
+    
+    
+    
+    <a class="" href="/game/team?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4"/></svg>My Team</a>
+    
+    
+    
+    <a class="current" href="/game/competition?series=cup" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3M8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 13v6M7 21h10M9 19h6"/></svg>Competition</a>
+    
+    
+    
+    <a class="" href="/game/news?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4V3M8 7h8M8 11h8M8 15h4M8 18h8"/></svg>News</a>
+    
+    
+    
+    <a class="" href="/game/history?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11h4v10M10 21V3h4v18M16 21V7h4v14"/></svg>History</a>
+    
+    
+    
+    <a class="" href="/game/office?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3V7M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></svg>Owner’s Office</a>
+    
+    
+    
+    <a class="" href="/game/career?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4V3M8 3v6h8V3M8 21v-7h8v7"/></svg>Career &amp; saves</a>
+    
+  </nav>
+  <div class="sidebar-footer"><small>test</small><p>Season</p>
+    <form method="post" action="/market-action" class="action-form">
+      <input type="hidden" name="csrf" value="54f1a179481328f086d81b3b740f91d2187707515ebeb786"><input type="hidden" name="revision" value="2">
+      <input type="hidden" name="action" value="save"><input type="hidden" name="return_page" value="competition"><button>Save career</button>
+    </form><small>Game actions autosave.</small>
+  </div>
+</aside>
+<main class="game-main">
+
+
+
+<div class="heading"><div><div class="eyebrow">CUP SERIES</div><h1>Competition</h1><p>Chase · Click column headings to sort.</p></div></div>
+<nav class="tabs" aria-label="Competition views"><a href="/game/competition?series=cup&amp;view=standings" class="">Standings</a><a href="/game/competition?series=cup&amp;view=races" class="">Race results</a><a href="/game/competition?series=cup&amp;view=results" class="">Season results</a><a href="/game/competition?series=cup&amp;view=schedule" class="">Schedule</a><a href="/game/competition?series=cup&amp;view=drivers" class="">Drivers</a><a href="/game/competition?series=cup&amp;view=teams" class="active">Teams</a></nav>
+<section class="card padded">
+<div class="lookup" data-lookup>
+  <section class="lookup-preview" aria-label="Selected team preview">
+    <div><div class="eyebrow">TEAM SPOTLIGHT</div><h2 data-lookup-name>JGR</h2><p>Hover or focus a row to compare. Select a name to open its profile.</p></div>
+    <dl data-lookup-stats></dl>
+  </section>
+  <div class="lookup-toolbar"><h3>Team directory <span data-lookup-count>15</span></h3><label>Search<input type="search" data-lookup-search placeholder="Team name"></label></div>
+  <div class="lookup-table">
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Team <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Cars <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Drivers <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Equipment <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Reliability <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Pit Crew <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Driver Rating <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="7">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="8">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="9">Top 5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="10">Top 10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="11">Budget <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class=" " data-sort-value="JGR">
+<a href="/game/team-profile?series=cup&amp;id=cup_t1">JGR</a>
+</td><td class="numeric " data-sort-value="4">
+4</td><td class="numeric " data-sort-value="4">
+4</td><td class="numeric " data-sort-value="99">
+99</td><td class="numeric " data-sort-value="95">
+95</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="90.9">
+90.9</td><td class="numeric " data-sort-value="85">
+85</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="120360000">
+120360000</td></tr><tr class=""><td class=" " data-sort-value="PENSKE">
+<a href="/game/team-profile?series=cup&amp;id=cup_t5">PENSKE</a>
+</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="95">
+95</td><td class="numeric " data-sort-value="96">
+96</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="88.1">
+88.1</td><td class="numeric " data-sort-value="109">
+109</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="93360000">
+93360000</td></tr><tr class=""><td class=" " data-sort-value="HMS">
+<a href="/game/team-profile?series=cup&amp;id=cup_t3">HMS</a>
+</td><td class="numeric " data-sort-value="4">
+4</td><td class="numeric " data-sort-value="4">
+4</td><td class="numeric " data-sort-value="98">
+98</td><td class="numeric " data-sort-value="94">
+94</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="90.5">
+90.5</td><td class="numeric " data-sort-value="103">
+103</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="129740000">
+129740000</td></tr><tr class=""><td class=" " data-sort-value="23XI">
+<a href="/game/team-profile?series=cup&amp;id=cup_t6">23XI</a>
+</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="96">
+96</td><td class="numeric " data-sort-value="96">
+96</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="80.0">
+80.0</td><td class="numeric " data-sort-value="127">
+127</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="104080000">
+104080000</td></tr><tr class=""><td class=" " data-sort-value="TH">
+<a href="/game/team-profile?series=cup&amp;id=cup_t10">TH</a>
+</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="85">
+85</td><td class="numeric " data-sort-value="80">
+80</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="82.1">
+82.1</td><td class="numeric " data-sort-value="55">
+55</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="80570000">
+80570000</td></tr><tr class=""><td class=" " data-sort-value="RFK">
+<a href="/game/team-profile?series=cup&amp;id=cup_t12">RFK</a>
+</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="87">
+87</td><td class="numeric " data-sort-value="78">
+78</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="84.4">
+84.4</td><td class="numeric " data-sort-value="63">
+63</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="83520000">
+83520000</td></tr><tr class=""><td class=" " data-sort-value="RCR">
+<a href="/game/team-profile?series=cup&amp;id=cup_t2">RCR</a>
+</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="78">
+78</td><td class="numeric " data-sort-value="74">
+74</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="79.4">
+79.4</td><td class="numeric " data-sort-value="47">
+47</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="58740000">
+58740000</td></tr><tr class=""><td class=" " data-sort-value="KAULIG">
+<a href="/game/team-profile?series=cup&amp;id=cup_t9">KAULIG</a>
+</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="70">
+70</td><td class="numeric " data-sort-value="70">
+70</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="68.8">
+68.8</td><td class="numeric " data-sort-value="13">
+13</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="53310000">
+53310000</td></tr><tr class=""><td class=" " data-sort-value="SPIRE">
+<a href="/game/team-profile?series=cup&amp;id=cup_t15">SPIRE</a>
+</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="85">
+85</td><td class="numeric " data-sort-value="79">
+79</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="80.1">
+80.1</td><td class="numeric " data-sort-value="93">
+93</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="73700000">
+73700000</td></tr><tr class=""><td class=" " data-sort-value="HYAK">
+<a href="/game/team-profile?series=cup&amp;id=cup_t4">HYAK</a>
+</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="65">
+65</td><td class="numeric " data-sort-value="70">
+70</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="75.6">
+75.6</td><td class="numeric " data-sort-value="30">
+30</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="33610000">
+33610000</td></tr><tr class=""><td class=" " data-sort-value="LMC">
+<a href="/game/team-profile?series=cup&amp;id=cup_t7">LMC</a>
+</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="2">
+2</td><td class="numeric " data-sort-value="78">
+78</td><td class="numeric " data-sort-value="80">
+80</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="73.9">
+73.9</td><td class="numeric " data-sort-value="7">
+7</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="47610000">
+47610000</td></tr><tr class=""><td class=" " data-sort-value="WBR">
+<a href="/game/team-profile?series=cup&amp;id=cup_t14">WBR</a>
+</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="72">
+72</td><td class="numeric " data-sort-value="70">
+70</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="76.4">
+76.4</td><td class="numeric " data-sort-value="14">
+14</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="37720000">
+37720000</td></tr><tr class=""><td class=" " data-sort-value="HAAS">
+<a href="/game/team-profile?series=cup&amp;id=cup_t8">HAAS</a>
+</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="65">
+65</td><td class="numeric " data-sort-value="60">
+60</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="66.4">
+66.4</td><td class="numeric " data-sort-value="15">
+15</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="36110000">
+36110000</td></tr><tr class=""><td class=" " data-sort-value="FRM">
+<a href="/game/team-profile?series=cup&amp;id=cup_t11">FRM</a>
+</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="74">
+74</td><td class="numeric " data-sort-value="75">
+75</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="72.7">
+72.7</td><td class="numeric " data-sort-value="29">
+29</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="69440000">
+69440000</td></tr><tr class=""><td class=" " data-sort-value="RWR">
+<a href="/game/team-profile?series=cup&amp;id=cup_t13">RWR</a>
+</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="1">
+1</td><td class="numeric " data-sort-value="60">
+60</td><td class="numeric " data-sort-value="55">
+55</td><td class="numeric " data-sort-value="50">
+50</td><td class="numeric " data-sort-value="50.7">
+50.7</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="28350000">
+28350000</td></tr></tbody></table></div>
+</div>
+  <p class="lookup-note">Click column headings to sort. All ratings and season statistics are shown.</p>
+</div>
+</section>
+
+<footer class="page-footer">Racing Manager · test · Changes save automatically</footer></main></div>
+<script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.js" defer></script><script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.js" defer></script></body></html>

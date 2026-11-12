@@ -1,0 +1,96 @@
+/* Use the market's compact data surfaces throughout the game. */
+.game-main{max-width:none;padding:14px}
+.padded{padding:11px}.stack,.two-columns,.profile-layout,.news-grid{gap:10px}
+.game-main>.heading{margin-bottom:10px}.game-main h1{font-size:22px}
+.metrics{display:flex;flex-wrap:wrap;gap:0;margin:10px 0 12px;border-block:1px solid var(--line)}
+.metrics>.card{flex:1 1 145px;border:0;border-right:1px solid var(--line);border-radius:0;padding:9px 12px;background:transparent}
+.metrics>.card:last-child{border-right:0}.metrics strong{font-size:20px;display:inline-block;margin:0 0 0 12px}
+.metrics .action-form{display:flex;margin:6px 0 0}
+.home-dashboard{gap:10px;align-items:start}.home-dashboard .padded{padding:11px}
+.home-summary{padding:8px 0;margin-bottom:10px}
+.race-card h2{font-size:17px}.race-card .action-form{margin:5px 0}
+.home-dashboard .home-race .action-form{flex-direction:row;align-items:end;flex-wrap:wrap}.home-race .action-form label{flex:1;min-width:100px}.home-race .action-form button{flex:1;min-width:135px}
+.home-dashboard th,.home-dashboard td{padding:6px 7px}
+.recap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.recap-grid>section{min-width:0}.recap-wide{grid-column:1/-1}
+.recap-grid h3{display:flex;justify-content:space-between;gap:10px}.recap-grid .empty-state{padding:4px 0;margin:0}
+.recap-grid .table-scroll{max-height:none}.recap-grid .report-scroll td .detail-value{max-width:220px;min-width:0}
+.season-review-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:start}
+.points-settings{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.career-grid{grid-template-columns:1fr}
+.career-grid>section:first-child .action-form{flex-direction:row;align-items:end}
+.career-grid>section:first-child .action-form label{min-width:220px}
+.career-grid>section:first-child .action-form button{align-self:end}
+.career-grid .action-form:has(#mode){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px 16px}
+.career-grid .action-form:has(#mode)>label{margin:4px 0}
+.career-grid .action-form:has(#mode)>p,.career-grid .action-form:has(#mode)>small,.career-grid #single-settings{grid-column:1/-1}
+.career-grid .action-form:has(#mode)>button{grid-column:1/-1}
+.points-columns{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.points-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:5px}
+.points-cell{background:var(--raised);border:1px solid var(--line);padding:5px;margin:0;gap:4px;font-variant-numeric:tabular-nums}
+.points-cell>span:first-child{color:var(--muted);font-size:11px}
+.points-stepper{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;align-items:center;gap:2px}
+.points-stepper button{padding:3px;min-width:0}.points-stepper input[type=number]{width:100%;padding:3px 0;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.points-stepper input::-webkit-inner-spin-button,.points-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
+.points-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px}.points-actions span{font-size:11px;color:var(--muted)}
+.lookup-preview{padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.lookup-preview h2{font-size:20px;margin:4px 0}.lookup-preview p{margin:4px 0;font-size:11px}
+.lookup-preview dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(83px,1fr));gap:8px;margin:12px 0 0}
+.lookup-preview dl>div{border-right:1px solid var(--line);padding:0 8px 0 0;min-width:0}
+.lookup-preview dt{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.lookup-preview dd{margin:5px 0 0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.lookup-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}.lookup-toolbar label{margin:0 0 8px}.lookup-toolbar h3 span{font-size:11px;color:var(--muted);margin-left:8px}
+.lookup-table .table-scroll{max-height:65vh;isolation:isolate}.lookup-table table{min-width:100%;width:max-content}
+.lookup-table td:first-child,.lookup-table th:first-child{position:sticky;left:0;z-index:2;background:var(--surface);min-width:160px;box-shadow:2px 0 3px #0002}
+.lookup-table th{position:sticky;top:0;z-index:3}.lookup-table th:first-child{background:var(--raised);z-index:4}
+.lookup-table td,.lookup-table th{padding:8px 10px}.lookup-table tr.selected td{background:#2b3440}.lookup-note{font-size:11px}
+.results-matrix .table-scroll{max-height:72vh;isolation:isolate}.results-matrix th{position:sticky;top:0;z-index:2}
+.results-matrix td,.results-matrix th{padding:7px 8px;text-align:center}.results-matrix td:nth-child(2),.results-matrix th:nth-child(2){position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;min-width:145px}
+.results-matrix th:nth-child(2){z-index:3;background:var(--raised)}
+.result-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;margin:10px 0}.result-legend span{padding:4px 8px;border-radius:2px}
+.finish-win{background:#fdffaf!important;color:#111!important;font-weight:700}.finish-top5{background:#d9d9d9!important;color:#111!important}.finish-top10{background:#fce5c6!important;color:#111!important}.finish-top20{background:#d9ead3!important;color:#111!important}.finish-top30{background:#c9daf8!important;color:#111!important}.finish-rest{background:#d9d2e9!important;color:#111!important}.finish-dnf{background:#111!important;color:#ff4b4b!important;font-weight:700}.finish-empty{background:#1a1a1a!important;color:#929292!important}
+@media(min-width:1450px){.recap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recap-wide{grid-column:span 2}}
+@media(max-width:850px){.recap-grid,.season-review-grid{grid-template-columns:1fr}.recap-wide{grid-column:auto}.points-columns{grid-template-columns:1fr}.game-main{padding:10px}.career-grid .action-form:has(#mode){grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.lookup-toolbar{align-items:start;flex-direction:column}.lookup-preview dl{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics>.card{flex-basis:120px}.career-grid .action-form:has(#mode){grid-template-columns:1fr}}
+
+/* Equal-height offseason reports with independent, keyboard-accessible scrolling. */
+.offseason-recap>section{height:290px;display:flex;flex-direction:column;overflow:hidden}
+.offseason-recap>section>h3{flex:0 0 auto;min-height:38px;align-items:center;margin:0 0 8px}
+.offseason-recap .table-scroll{flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}
+.offseason-recap .report-scroll th{position:sticky;top:0;z-index:2;background:var(--raised)}
+.offseason-recap .empty-state{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.save-name-group{min-width:0;margin:4px 0}
+.career-grid .action-form .save-name-group>label{margin:0}
+.career-grid .action-form .save-name-group>.checkbox{margin-top:8px;align-items:start;font-size:11px;line-height:1.4;font-weight:400}
+.save-name-group input[name=slot]{width:100%}
+.save-name-group input[type=checkbox]{flex-shrink:0;margin-top:2px}
+.action-form.action-expansion{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;width:100%;align-items:end}
+.action-form.action-expansion>label{min-width:0}
+.action-form.action-expansion>p{grid-column:1/-1;order:2;margin:0}
+.action-form.action-expansion>button{grid-column:1/-1;order:3;justify-self:end;align-self:end;margin-top:4px}
+.action-form.action-car{display:flex;width:100%;align-items:end;justify-content:space-between;gap:12px}
+.action-form.action-car>label{max-width:180px;min-width:100px;flex:0 1 180px}
+.action-form.action-car>button{margin-left:auto;align-self:end}
+@media(max-width:850px){.action-form.action-expansion{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.action-form.action-expansion{grid-template-columns:1fr}}
+
+/* Equal spotlight columns and single-line rating labels. */
+.lookup-preview dl{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px 0}
+.lookup-preview dl>div{padding:0 10px;display:grid;grid-template-rows:16px minmax(22px,auto);align-content:start}
+.lookup-preview dt{white-space:nowrap;overflow-wrap:normal;line-height:16px}
+.lookup-preview dd{margin:5px 0 0;line-height:22px}
+@media(max-width:520px){.lookup-preview dl{grid-template-columns:repeat(3,minmax(0,1fr))}.lookup-preview dl>div{padding:0 5px}.lookup-preview dt{font-size:11px}}
+
+/* Four consistent series reports per year, with local scrolling. */
+.year-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.year-history-grid>section{height:320px;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.year-history-grid h3{min-height:48px;flex-shrink:0;margin:0 0 8px}
+.year-history-grid h3 small{display:block;margin-top:5px}
+.year-history-grid .table-scroll{flex:1;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain}
+.year-history-grid .report-scroll th{position:sticky;top:0;z-index:2}
+.career-history-grid{display:grid;gap:12px}.career-history-grid>section{min-width:0}
+.career-history-grid .home-summary{margin:8px 0;gap:8px 18px}
+@media(min-width:1700px){.year-history-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.year-history-grid{grid-template-columns:1fr}}
+
+/* Cell borders win collapsed-table border conflicts at the qualifying cutoff. */
+.sortable tbody tr.cut-line>td{border-top:2px dotted var(--muted)}

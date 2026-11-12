@@ -1,0 +1,19 @@
+<a class="back-link" href="{{ url_for('screen',page='competition',series=profile_series,view='drivers') }}" data-back>← Back</a>
+<div class="heading"><div><div class="eyebrow">DRIVER PROFILE</div><h1>{{ profile_name }}</h1>
+{% if archived_driver %}<p>Archived driver · Career history</p>{% else %}<p>Age {{ driver.age }} · {{ driver.contract_years }} contract year(s) · {% if driver_team %}<a href="{{ url_for('screen',page='team-profile',series=profile_series,id=driver_team.id) }}">{{ driver_team.organization or driver_team.name }}</a>{% else %}Free agent{% endif %}</p>{% endif %}</div></div>
+<nav class="tabs" aria-label="Driver profile views">
+{% if not archived_driver %}<a href="{{ url_for('screen',page='driver',series=profile_series,id=profile_id) }}" class="{{ 'active' if profile_view=='overview' }}">Current season & ratings</a>{% endif %}
+<a href="{{ url_for('screen',page='driver',series=profile_series,id=profile_id,view='career') }}" class="{{ 'active' if profile_view=='career' }}">Career stats</a>
+</nav>
+{% if profile_view=='career' %}
+<div class="career-history-grid">
+{% for group in career_groups %}
+<section class="card padded"><h3>{{ configs[group.series].series_name if group.series in configs else group.series|title }}</h3>
+<div class="home-summary">{% for label in ['Seasons','Championships','Starts','Wins','Top 5','Top 10','DNFs','Avg finish'] %}<span>{{ label }} <strong>{{ group.totals[label] if group.totals[label] is not none else '—' }}</strong></span>{% endfor %}</div>
+{{ table(group.rows,['Year','Status','Team','Rank','Starts','Wins','Top 5','Top 10','Avg finish','DNFs','Points'],sid=group.series) }}</section>
+{% else %}<p>No recorded race starts yet.</p>{% endfor %}
+</div><p>— means the stat was not recorded in an older save. Current-season results are included once; standings points remain separate by season.</p>
+{% else %}
+<div class="metrics">{% for label,v in [('Points',driver.points),('Wins',driver.wins),('Average finish',driver.avg_finish|round(2) if driver.starts else '—'),('DNFs',driver.dnf_count)] %}<div class="card"><small>{{ label }}</small><strong>{{ v }}</strong></div>{% endfor %}</div>
+<div class="profile-layout"><section class="card padded"><h3>Season results</h3>{{ table(driver_results) }}</section><section class="card padded"><h3>Ratings</h3><dl class="ratings"><dt>Overall</dt><dd>{{ rating_display(driver.overall(),'Overall',world.game_mode) }}</dd>{% for key,v in driver.ratings.items() %}<dt>{{ key|replace('_',' ')|title }}</dt><dd>{{ rating_display(v,key,world.game_mode) }}</dd>{% endfor %}{% for label,v in [('Consistency',driver.consistency),('Aggression',driver.aggression),('Clutch',driver.clutch),('Potential',driver.potential)] %}<dt>{{ label }}</dt><dd>{{ rating_display(v,label,world.game_mode) }}</dd>{% endfor %}</dl></section></div>
+{% endif %}

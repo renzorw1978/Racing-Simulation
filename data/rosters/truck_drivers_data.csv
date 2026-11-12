@@ -1,0 +1,37 @@
+driver_id,first_name,last_name,team_id,team_name,organization,car_number,equipment,reliability,intermediate,short_intermediate,short,road,speedway,super,consistency,aggression,clutch,age,potential,peak_age_start,peak_age_end,dev_rate,contract_years,marketability,fan_popularity,brand_fit
+truck_d1,Corey,Heim,truck_t1,Tricon_1,Tricon Garage,1,99,99,70,72,74,66,70,67,70,74,70,24,96,33,42,4,1,90,86,91
+truck_d2,Kaden,Honeycutt,truck_t1,Tricon_11,Tricon Garage,11,99,99,61,62,60,59,60,61,61,69,61,23,69,33,42,2,1,66,89,59
+truck_d3,Tanner,Gray,truck_t1,Tricon_15,Tricon Garage,15,99,99,53,53,51,50,56,56,55,62,54,27,66,33,42,1,1,99,90,71
+truck_d4,Gio,Ruggiero,truck_t1,Tricon_17,Tricon Garage,17,99,99,60,60,59,58,58,62,60,65,60,20,73,33,42,2,1,97,74,74
+truck_d5,Grant,Enfinger,truck_t2,CR7_9,CR7 Motorsports,9,86,87,62,63,65,60,61,62,64,64,63,41,67,33,42,2,2,94,85,94
+truck_d6,Spencer,Boyd,truck_t3,Freedom_76,Freedom Racing Enterprises,76,72,70,51,49,50,48,49,50,50,63,52,31,56,33,42,1,1,86,95,98
+truck_d7,Tyler,Ankrum,truck_t4,McAnally_18,McAnally-Hilgemann Racing,18,90,88,58,56,55,55,56,57,59,64,57,25,60,33,42,1,1,97,83,74
+truck_d8,Daniel,Hemric,truck_t4,McAnally_19,McAnally-Hilgemann Racing,19,90,88,57,61,55,51,52,53,56,61,63,35,64,33,42,2,1,76,70,94
+truck_d9,Kris,Wright,truck_t4,McAnally_81,McAnally-Hilgemann Racing,81,90,88,55,53,52,50,50,51,52,63,54,32,55,33,42,1,1,94,82,97
+truck_d10,Christian,Eckes,truck_t4,McAnally_91,McAnally-Hilgemann Racing,91,90,88,61,60,63,60,62,60,63,64,66,26,69,33,42,2,2,53,72,54
+truck_d11,Landen,Lewis,truck_t5,Niece_45,Niece Motorsports,45,89,92,59,62,60,61,63,60,60,62,59,20,64,33,42,1,1,86,92,65
+truck_d12,Andrés,Pérez,truck_t5,Niece_44,Niece Motorsports,44,89,92,59,58,58,59,57,55,59,66,57,21,62,33,42,1,1,58,64,99
+truck_d13,Tyler,Reif,truck_t5,Niece_42,Niece Motorsports,42,89,92,57,56,57,56,57,54,57,64,56,19,64,33,42,2,1,76,58,56
+truck_d14,Toni,Breidinger,truck_t6,Rackley_27,Rackley W.A.R.,27,79,80,50,51,50,45,49,47,50,62,51,27,53,33,42,1,1,78,71,85
+truck_d15,Dawson,Sutton,truck_t6,Rackley_26,Rackley W.A.R.,26,79,80,51,53,51,50,51,52,55,67,54,20,55,33,42,1,1,55,53,76
+truck_d16,Connor,Mosack,truck_t7,Spire_7,Spire Motorsports,7,95,94,59,56,56,57,57,56,55,65,59,27,60,33,42,1,1,55,78,62
+truck_d17,James,Hinchcliffe,truck_t7,Spire_77,Spire Motorsports,77,95,94,56,55,55,56,57,56,56,63,59,40,60,33,42,1,1,64,68,51
+truck_d18,Layne,Riggs,truck_t8,Front_34,Front Row Motorsports,34,96,96,64,62,65,64,63,61,63,78,64,24,73,33,42,2,1,87,64,59
+truck_d19,Chandler,Smith,truck_t8,Front_38,Front Row Motorsports,38,96,96,63,61,64,65,62,60,62,84,62,24,71,33,42,2,1,67,53,57
+truck_d20,Luke,Baldwin,truck_t9,Reaume_2,Team Reaume,2,70,68,55,53,54,51,53,55,54,65,53,19,60,33,42,1,1,65,61,95
+truck_d21,Josh,Reaume,truck_t9,Reaume_22,Team Reaume,22,70,68,53,51,52,50,51,53,51,61,51,36,54,33,42,1,1,89,83,74
+truck_d22,Frankie,Muniz,truck_t9,Reaume_33,Team Reaume,33,70,68,47,46,45,39,41,42,43,60,43,41,48,33,42,1,1,96,64,62
+truck_d23,Cole,Butcher,truck_t10,ThorSport_13,ThorSport Racing,13,85,87,54,53,52,52,56,57,56,64,56,30,55,33,42,1,2,86,52,84
+truck_d24,Ty,Majeski,truck_t10,ThorSport_88,ThorSport Racing,88,85,87,62,61,63,60,61,64,61,64,64,32,64,33,42,2,3,94,72,52
+truck_d25,Jake,Garcia,truck_t10,ThorSport_98,ThorSport Racing,98,85,87,59,58,58,55,60,61,58,67,61,21,62,33,42,1,1,82,81,54
+truck_d26,Ben,Rhodes,truck_t10,ThorSport_99,ThorSport Racing,99,85,87,62,63,63,61,60,61,63,70,65,29,63,33,42,2,3,94,98,66
+truck_d27,Corey,LaJoie,truck_t11,Kaulig_10,Kaulig Racing,10,80,82,60,59,58,60,61,60,60,69,59,35,63,33,42,1,1,88,66,82
+truck_d28,Brenden,Queen,truck_t11,Kaulig_12,Kaulig Racing,12,80,82,64,63,65,59,61,63,62,67,59,29,70,33,42,2,1,82,60,65
+truck_d29,Mini,Tyrrell,truck_t11,Kaulig_14,Kaulig Racing,14,80,82,57,56,55,52,53,55,56,62,54,22,61,33,42,1,1,87,94,57
+truck_d30,Justin,Haley,truck_t11,Kaulig_16,Kaulig Racing,16,80,82,63,62,61,62,60,65,60,61,57,27,63,33,42,1,2,58,68,51
+truck_d31,Carson,Ferguson,truck_t11,Kaulig_25,Kaulig Racing,25,80,82,56,54,54,51,54,52,54,64,55,26,60,33,42,1,1,50,73,99
+truck_d32,Stewart,Friesen,truck_t12,Halmar_52,Halmar Friesen Racing,52,81,81,61,60,60,61,62,61,62,67,61,43,64,33,42,2,1,63,88,93
+truck_d33,Mike,Christopher Jr.,truck_t12,Halmar_62,Halmar Friesen Racing,62,81,81,58,57,56,56,57,56,55,62,59,27,60,33,42,1,1,98,54,92
+truck_d34,Caleb,Costner,truck_t13,Costner_93,Costner Motorsports,93,68,65,50,51,52,45,51,52,50,61,51,33,53,33,42,1,1,71,78,54
+truck_d35,Timmy,Hill,truck_t14,Hill_56,Hill Motorsports,56,66,65,65,61,61,57,59,58,60,64,59,33,62,33,42,1,2,84,51,66
+truck_d36,Justin,Carroll,truck_t15,TC_90,TC Motorsports,90,66,65,54,51,50,46,50,51,51,61,51,31,53,33,42,1,1,91,74,97

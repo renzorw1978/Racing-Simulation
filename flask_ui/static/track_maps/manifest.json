@@ -1,0 +1,162 @@
+[
+  {
+    "id": "daytona",
+    "name": "Daytona",
+    "file": "daytona.json"
+  },
+  {
+    "id": "charlotte",
+    "name": "Charlotte",
+    "file": "charlotte.json"
+  },
+  {
+    "id": "martinsville",
+    "name": "Martinsville",
+    "file": "martinsville.json"
+  },
+  {
+    "id": "bristol",
+    "name": "Bristol",
+    "file": "bristol.json"
+  },
+  {
+    "id": "darlington",
+    "name": "Darlington",
+    "file": "darlington.json"
+  },
+  {
+    "id": "atlanta",
+    "name": "EchoPark Speedway",
+    "file": "atlanta.json"
+  },
+  {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "file": "phoenix.json"
+  },
+  {
+    "id": "las_vegas",
+    "name": "Las Vegas",
+    "file": "las_vegas.json"
+  },
+  {
+    "id": "kansas",
+    "name": "Kansas",
+    "file": "kansas.json"
+  },
+  {
+    "id": "talladega",
+    "name": "Talladega",
+    "file": "talladega.json"
+  },
+  {
+    "id": "texas",
+    "name": "Texas",
+    "file": "texas.json"
+  },
+  {
+    "id": "nashville",
+    "name": "Nashville",
+    "file": "nashville.json"
+  },
+  {
+    "id": "michigan",
+    "name": "Michigan",
+    "file": "michigan.json"
+  },
+  {
+    "id": "pocono",
+    "name": "Pocono",
+    "file": "pocono.json"
+  },
+  {
+    "id": "chicagoland",
+    "name": "Chicagoland",
+    "file": "chicagoland.json"
+  },
+  {
+    "id": "n_wilkesboro",
+    "name": "North Wilkesboro",
+    "file": "n_wilkesboro.json"
+  },
+  {
+    "id": "indianapolis",
+    "name": "Indianapolis",
+    "file": "indianapolis.json"
+  },
+  {
+    "id": "iowa",
+    "name": "Iowa",
+    "file": "iowa.json"
+  },
+  {
+    "id": "richmond",
+    "name": "Richmond",
+    "file": "richmond.json"
+  },
+  {
+    "id": "n_hampshire",
+    "name": "New Hampshire",
+    "file": "n_hampshire.json"
+  },
+  {
+    "id": "wwtr",
+    "name": "World Wide Technology",
+    "file": "wwtr.json"
+  },
+  {
+    "id": "homestead",
+    "name": "Homestead-Miami",
+    "file": "homestead.json"
+  },
+  {
+    "id": "rockingham",
+    "name": "Rockingham",
+    "file": "rockingham.json"
+  },
+  {
+    "id": "dover",
+    "name": "Dover",
+    "file": "dover.json"
+  },
+  {
+    "id": "irp",
+    "name": "Indianapolis Raceway Park",
+    "file": "irp.json"
+  },
+  {
+    "id": "toledo",
+    "name": "Toledo",
+    "file": "toledo.json"
+  },
+  {
+    "id": "berlin",
+    "name": "Berlin",
+    "file": "berlin.json"
+  },
+  {
+    "id": "elko",
+    "name": "Elko",
+    "file": "elko.json"
+  },
+  {
+    "id": "duquoin",
+    "name": "DuQuoin State Fairgrounds",
+    "file": "duquoin.json"
+  },
+  {
+    "id": "salem",
+    "name": "Salem",
+    "file": "salem.json"
+  },
+  {
+    "id": "madison",
+    "name": "Madison",
+    "file": "madison.json"
+  },
+  {
+    "id": "illinois",
+    "name": "Illinois State Fairgrounds",
+    "file": "illinois.json"
+  }
+]

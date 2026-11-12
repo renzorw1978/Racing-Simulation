@@ -1,0 +1,86 @@
+
+
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Season · Racing Manager</title><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/market.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dashboard.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.css"></head>
+<body><header class="topbar">
+  <a href="/" class="brand"><span class="brand-mark">R</span> RACING <b>MANAGER</b></a>
+  <span class="edition">2026 · MANAGER</span>
+  
+  <div class="header-controls">
+    <form method="get" action="/game/home">
+      <label class="sr-only" for="browse-series">Browse series</label>
+      <select id="browse-series" name="series" onchange="this.form.submit()">
+        <option value="cup" selected>Cup Series</option><option value="oreilly" >O&#39;Reilly Series</option><option value="trucks" >Truck Series</option><option value="arca" >ARCA</option>
+      </select><noscript><button>View</button></noscript>
+    </form>
+    
+    <form method="post" action="/market-action" class="header-sim-form">
+      <input type="hidden" name="csrf" value="54f1a179481328f086d81b3b740f91d2187707515ebeb786"><input type="hidden" name="revision" value="4">
+      <input type="hidden" name="action" value="simulate"><input type="hidden" name="return_page" value="season">
+      <input type="hidden" name="return_query" value="">
+      <button class="primary" disabled title="Race simulation resumes when the next season starts.">Simulate next week →</button>
+    </form>
+    
+  </div>
+  
+</header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="eyebrow">YOUR CAREER</div>
+  <nav aria-label="Main navigation">
+    
+    
+    
+    <a class="" href="/game/home?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>Home</a>
+    
+    
+    
+    <a class="" href="/game/team?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4"/></svg>My Team</a>
+    
+    
+    
+    <a class="" href="/game/competition?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3M8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 13v6M7 21h10M9 19h6"/></svg>Competition</a>
+    
+    
+    
+    <a class="" href="/game/news?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4V3M8 7h8M8 11h8M8 15h4M8 18h8"/></svg>News</a>
+    
+    
+    
+    <a class="" href="/game/history?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11h4v10M10 21V3h4v18M16 21V7h4v14"/></svg>History</a>
+    
+    
+    
+    <a class="" href="/game/office?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3V7M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></svg>Owner’s Office</a>
+    
+    
+    
+    <a class="" href="/game/career?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4V3M8 3v6h8V3M8 21v-7h8v7"/></svg>Career &amp; saves</a>
+    
+  </nav>
+  <div class="sidebar-footer"><small>test</small><p>Season Complete</p>
+    <form method="post" action="/market-action" class="action-form">
+      <input type="hidden" name="csrf" value="54f1a179481328f086d81b3b740f91d2187707515ebeb786"><input type="hidden" name="revision" value="4">
+      <input type="hidden" name="action" value="save"><input type="hidden" name="return_page" value="season"><button>Save career</button>
+    </form><small>Game actions autosave.</small>
+  </div>
+</aside>
+<main class="game-main">
+
+
+<h1>Season review · 2026</h1><div class="season-review-grid"><div><section class="card padded"><h2>Champion: Example champion</h2>
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Driver <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Example champion">
+Example champion</td><td class="numeric " data-sort-value="2000">
+2000</td></tr></tbody></table></div>
+</section>
+<div class="section-gap"><form method="post" action="/market-action" class="action-form">
+<input type="hidden" name="csrf" value="54f1a179481328f086d81b3b740f91d2187707515ebeb786"><input type="hidden" name="revision" value="4"><input type="hidden" name="action" value="offseason"><input type="hidden" name="return_page" value="season">
+<button class="primary" >Run offseason →</button></form></div>
+</div><div><section class="card padded"><h3>Contract outlook</h3><div class="directory"><a href="/game/driver?series=cup&amp;id=cup_d22">Joey Logano <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d1">Tyler Reddick <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d24">Kyle Busch <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d2">Bubba Wallace <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d10">Alex Bowman <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d17">A.J. Allmendinger <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d27">Ryan Preece <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d32">Daniel Suarez <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d31">Michael McDowell <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d12">Ricky Stenhouse Jr. <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d19">Erik Jones <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d23">Austin Cindric <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d25">Austin Dillon <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d36">Josh Berry <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d7">Cole Custer <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d5">Todd Gilliland <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d20">John Hunter Nemechek <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d18">Ty Dillon <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d6">Noah Gragson <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d29">Cody Ware <small>Expiring contract</small></a><a href="/game/driver?series=cup&amp;id=cup_d3">Riley Herbst <small>Expiring contract</small></a></div></section>
+</div></div>
+
+<footer class="page-footer">Racing Manager · test · Changes save automatically</footer></main></div>
+<script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.js" defer></script><script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.js" defer></script></body></html>

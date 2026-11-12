@@ -1,0 +1,18 @@
+{% set nav_icons = {'home': 'M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10', 'team': 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4', 'competition': 'M8 3h8v6a4 4 0 0 1-8 0V3M8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 13v6M7 21h10M9 19h6', 'news': 'M4 3h16v18H4V3M8 7h8M8 11h8M8 15h4M8 18h8', 'history': 'M4 21V11h4v10M10 21V3h4v18M16 21V7h4v14', 'office': 'M3 7h18v14H3V7M8 7V3h8v4M3 12h18M10 12v3h4v-3', 'career': 'M4 3h13l3 3v15H4V3M8 3v6h8V3M8 21v-7h8v7'} %}
+<aside class="sidebar">
+  <div class="eyebrow">YOUR CAREER</div>
+  <nav aria-label="Main navigation">
+    <a href="{{ url_for('live_race.screen') }}"><span class="nav-icon" aria-hidden="true">&#9873;</span>Single Race</a>
+    {% for target,label,icon in [('home','Home','⌂'),('team','My Team','♧'),('competition','Competition','⚑'),('news','News','▤'),('history','History','▥'),('office','Owner’s Office','▣'),('career','Career & saves','▱')] %}
+    {% if world or target=='career' %}{% if target not in ['team','office'] or world.game_mode=='manager' %}
+    {% set active = page==target or (page=='market' and target=='office') or (page in ['driver','team-profile'] and target=='competition') %}
+    <a class="{{ 'current' if active else '' }}" href="{{ url_for('screen',page=target,series=series) }}" {% if active %}aria-current="page"{% endif %}><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ nav_icons[target] }}"/></svg>{{ label }}</a>
+    {% endif %}{% endif %}{% endfor %}
+  </nav>
+  {% if world %}<div class="sidebar-footer"><small>{{ c.slot }}</small><p>{{ world.phase|replace('_',' ')|title }}</p>
+    <form method="post" action="{{ url_for('action') }}" class="action-form">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="revision" value="{{ c.revision }}">
+      <input type="hidden" name="action" value="save"><input type="hidden" name="return_page" value="{{ page }}"><button>Save career</button>
+    </form><small>Game actions autosave.</small>
+  </div>{% endif %}
+</aside>

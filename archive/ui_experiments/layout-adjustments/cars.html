@@ -1,0 +1,96 @@
+
+
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Office · Racing Manager</title><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/market.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dashboard.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.css"></head>
+<body><header class="topbar">
+  <a href="/" class="brand"><span class="brand-mark">R</span> RACING <b>MANAGER</b></a>
+  <span class="edition">2026 · MANAGER</span>
+  
+  <div class="header-controls">
+    <form method="get" action="/game/home">
+      <label class="sr-only" for="browse-series">Browse series</label>
+      <select id="browse-series" name="series" onchange="this.form.submit()">
+        <option value="cup" selected>Cup Series</option><option value="oreilly" >O&#39;Reilly Series</option><option value="trucks" >Truck Series</option><option value="arca" >ARCA</option>
+      </select><noscript><button>View</button></noscript>
+    </form>
+    
+    <form method="post" action="/market-action" class="header-sim-form">
+      <input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="2">
+      <input type="hidden" name="action" value="simulate"><input type="hidden" name="return_page" value="office">
+      <input type="hidden" name="return_query" value="">
+      <button class="primary" disabled title="Race simulation resumes when the next season starts.">Simulate next week →</button>
+    </form>
+    
+  </div>
+  
+</header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="eyebrow">YOUR CAREER</div>
+  <nav aria-label="Main navigation">
+    
+    
+    
+    <a class="" href="/game/home?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>Home</a>
+    
+    
+    
+    <a class="" href="/game/team?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4"/></svg>My Team</a>
+    
+    
+    
+    <a class="" href="/game/competition?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3M8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 13v6M7 21h10M9 19h6"/></svg>Competition</a>
+    
+    
+    
+    <a class="" href="/game/news?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4V3M8 7h8M8 11h8M8 15h4M8 18h8"/></svg>News</a>
+    
+    
+    
+    <a class="" href="/game/history?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11h4v10M10 21V3h4v18M16 21V7h4v14"/></svg>History</a>
+    
+    
+    
+    <a class="current" href="/game/office?series=cup" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3V7M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></svg>Owner’s Office</a>
+    
+    
+    
+    <a class="" href="/game/career?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4V3M8 3v6h8V3M8 21v-7h8v7"/></svg>Career &amp; saves</a>
+    
+  </nav>
+  <div class="sidebar-footer"><small>test</small><p>Offseason Complete</p>
+    <form method="post" action="/market-action" class="action-form">
+      <input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="2">
+      <input type="hidden" name="action" value="save"><input type="hidden" name="return_page" value="office"><button>Save career</button>
+    </form><small>Game actions autosave.</small>
+  </div>
+</aside>
+<main class="game-main">
+
+
+<div class="heading"><div><div class="eyebrow">MANAGED CAREER</div><h1>Owner’s Office</h1><p>Build your organization for the next season.</p></div></div>
+<div class="office-actions"><a class="button primary" href="/market">Open driver market →</a><a class="button" href="#sponsors">Sponsor offers</a><span>$105,600,000 available</span></div><div class="two-columns"><section class="card padded"><h2>Cars & seats</h2>
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Car <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Driver <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Charter <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class=" " data-sort-value="45">
+45</td><td class=" " data-sort-value="Tyler Reddick">
+<a href="/game/driver?series=cup&amp;id=cup_d1">Tyler Reddick</a>
+</td><td class=" " data-sort-value="c3">
+c3</td></tr><tr class=""><td class=" " data-sort-value="23">
+23</td><td class=" " data-sort-value="Bubba Wallace">
+<a href="/game/driver?series=cup&amp;id=cup_d2">Bubba Wallace</a>
+</td><td class=" " data-sort-value="c1">
+c1</td></tr><tr class=""><td class=" " data-sort-value="35">
+35</td><td class=" " data-sort-value="Riley Herbst">
+<a href="/game/driver?series=cup&amp;id=cup_d3">Riley Herbst</a>
+</td><td class=" " data-sort-value="c2">
+c2</td></tr></tbody></table></div>
+<form method="post" action="/market-action" class="action-form action-car">
+<input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="2"><input type="hidden" name="action" value="car"><input type="hidden" name="return_page" value="office">
+<label>New car number<input name="number" type="number" min="0" max="99" required></label><button class="" >Buy car · $8,750,000</button></form></section><section class="card padded"><h2>Offseason progress</h2><p>The markets are complete.</p><a href="/game/offseason?series=cup">Review recap →</a><form method="post" action="/market-action" class="action-form action-start_season">
+<input type="hidden" name="csrf" value="1120adf9ee2c30c79889b6ce1d325d5dbdec22d1e19dac77"><input type="hidden" name="revision" value="2"><input type="hidden" name="action" value="start_season"><input type="hidden" name="return_page" value="office">
+<button class="primary" >Start new season →</button></form></section></div>
+<section id="sponsors" class="card padded section-gap"><h2>Sponsors</h2><details><summary>Tyler Reddick · 0 uncovered races</summary><p>No compatible offers remain.</p></details><details><summary>Bubba Wallace · 0 uncovered races</summary><p>No compatible offers remain.</p></details><details><summary>Riley Herbst · 0 uncovered races</summary><p>No compatible offers remain.</p></details></section>
+
+<footer class="page-footer">Racing Manager · test · Changes save automatically</footer></main></div>
+<script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.js" defer></script><script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.js" defer></script></body></html>

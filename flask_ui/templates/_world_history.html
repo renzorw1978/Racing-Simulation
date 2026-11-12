@@ -1,0 +1,5 @@
+{% for season in season_history %}
+<details class="section-gap"><summary>{{ season.year }} championships · View historical stats</summary><div class="year-history-grid section-gap">
+{% for sid,info in season.series.items() %}<section class="card padded"><h3>{{ configs[sid].series_name if sid in configs else sid }}<small>Champion: {{ info.champion_name or '—' }}</small></h3>
+{{ table(info.standings,['position','name','points','wins','top5','top10','avg_finish'],sid=sid,driver_view='career') }}</section>{% endfor %}
+</div></details>{% else %}<p>No completed seasons yet.</p>{% endfor %}

@@ -1,0 +1,195 @@
+/* Compact, data-first theme shared by the career and practice market. */
+:root {
+  color-scheme: dark;
+  --surface: #20252b;
+  --canvas: #181b1f;
+  --raised: #272c33;
+  --text: #e1e6ed;
+  --muted: #a5b2c4;
+  --line: #353d47;
+  --blue: #97b9ef;
+  --positive: #82c3a0;
+  --negative: #e69a98;
+  --warning: #dfb96c;
+  background: var(--canvas);
+  color: var(--text);
+  font: 13px/1.45 'Segoe UI', Arial, sans-serif;
+}
+body {background:var(--canvas);color:var(--text)}
+a,.driver-name {color:var(--blue)}
+p,small,.subtle,.eyebrow,.edition,.quiet,.team-summary small,.page-footer {color:var(--muted)}
+h1,h2,h3,h4,.game-main h1 {color:var(--text)}
+h1,.game-main h1 {font-size:23px;letter-spacing:-.5px;margin:3px 0 5px}
+h2 {font-size:18px;letter-spacing:-.2px}
+h3 {font-size:13px;font-weight:600}
+p {font-size:12px;line-height:1.5}
+small,.eyebrow {font-size:11px}
+.eyebrow {letter-spacing:.8px;font-weight:500}
+.topbar {position:relative;min-height:53px;padding:9px 18px;gap:18px;background:var(--surface)}
+.brand {font-size:13px;letter-spacing:1px;color:var(--text)}
+.brand-mark {background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:3px;width:25px;height:25px;font-size:18px}
+.header-controls {gap:10px}
+.app-shell {grid-template-columns:160px minmax(0,1fr);min-height:calc(100vh - 53px)}
+.sidebar {background:var(--surface);padding:16px 10px;border-color:var(--line)}
+.sidebar .eyebrow {padding:0 8px 12px}
+.sidebar nav {gap:4px}
+.sidebar nav a {font-size:12px;padding:10px 9px;border-radius:3px;color:var(--muted);gap:8px}
+.sidebar nav a.current {background:var(--raised);color:var(--text);box-shadow:none}
+.sidebar nav a:hover {background:var(--raised);color:var(--text)}
+.nav-icon {width:16px;height:16px}
+.sidebar-footer {margin:20px 7px 0;padding-top:12px}
+.game-main {max-width:1800px;padding:18px;min-width:0}
+.game-main>.heading,.heading {margin-bottom:14px;gap:14px}
+.card {background:var(--surface);border-color:var(--line);border-radius:4px;box-shadow:none;min-width:0}
+.padded {padding:14px}
+.padded>h3:first-child {padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:9px}
+.section-gap {margin-top:12px}
+.stack,.two-columns,.profile-layout,.news-grid,.workspace {gap:12px}
+.two-columns {align-items:start}
+.race-card,.market-page .preview,.preview {background:var(--surface)}
+.race-card h2 {font-size:19px;margin:10px 0}
+.race-card small {margin-top:8px}
+button,.button {background:var(--raised);color:var(--text);border-color:var(--line);border-radius:3px;padding:7px 10px;font-size:12px;font-weight:500}
+.primary,.button.primary,.market-page .offer-row {background:var(--text);color:var(--canvas);border-color:var(--text);padding:8px 12px}
+button:hover:not(:disabled),.button:hover {filter:brightness(1.13)}
+button:disabled,.market-page .offer-row:disabled {background:var(--raised);color:var(--muted);border-color:var(--line);opacity:.65}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+.action-form {margin:7px 0;gap:9px}
+label {font-size:12px;margin:9px 0;gap:5px}
+input:not([type=checkbox],[type=range]),textarea,select,input[type=search] {background:var(--canvas);color:var(--text);border-color:var(--line);border-radius:3px;padding:7px 8px}
+input::placeholder,textarea::placeholder {color:var(--muted);opacity:.8}
+summary {color:var(--text);font-size:12px}
+details {padding:10px 0}
+.tabs,.market-tabs,.toolbar {gap:18px;min-height:36px;border-color:var(--line);margin:10px 0 14px;flex-wrap:wrap;overflow:visible}
+.tabs a,.market-tabs>a,.market-tabs>.active-tab {font-size:12px;color:var(--muted);padding:8px 0}
+.tabs a.active,.active-tab,.market-tabs>.active-tab {color:var(--text);border-color:var(--text);border-bottom-width:2px;height:auto}
+table {color:var(--text);font-size:12px;font-variant-numeric:tabular-nums}
+th,td {border-color:var(--line);padding:7px 9px}
+th {background:var(--raised);color:var(--muted);font-weight:500}
+th button {font-size:11px;color:inherit;background:transparent;border:0;padding:0}
+.report-scroll th,.report-scroll th button {font-size:11px}
+.report-scroll {max-height:none}
+.report-scroll th {position:static}
+.report-scroll td:first-child {min-width:0}
+.standings-panels th,.standings-panels td {padding:7px 8px}
+.standings-panels td:first-child {min-width:0}
+.standings-panels h3 {min-height:0;margin:0 0 10px;font-size:13px}
+tbody tr:hover,tbody tr.selected {background:var(--raised)}
+.selected td:first-child {box-shadow:inset 2px 0 var(--blue)}
+.cut-line {border-top:1px dashed var(--muted)}
+.data-positive {color:var(--positive)}
+.data-negative {color:var(--negative)}
+.data-warning {color:var(--warning)}
+.numeric {text-align:right}
+.metrics {grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.metrics>.card {padding:12px}
+.metrics strong {font-size:22px;letter-spacing:-.4px;margin:5px 0}
+.ratings {font-size:12px;gap:8px}
+.ratings dt {color:var(--muted)}
+.race-controls {gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.race-controls h2 {font-size:17px}
+.directory {gap:8px;max-height:none}
+.directory>a {padding:10px;border-color:var(--line);border-radius:3px;background:var(--surface)}
+.news-grid {margin-top:12px}
+.news-grid h2 {font-size:17px}
+.news-grid p {line-height:1.5;color:var(--muted)}
+.office-actions {gap:12px;margin-bottom:12px}
+.office-actions span {color:var(--muted)}
+.sponsor-offer {padding:10px 0;gap:12px}
+.back-link {margin-bottom:10px;font-size:12px}
+.busy-note,#notice {background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:4px}
+.toast {background:var(--surface);color:var(--text);border-color:var(--line);border-radius:4px;box-shadow:0 5px 20px #0004;font-size:12px}
+.toast.error {background:var(--surface);border-left:3px solid var(--negative)}
+.toast-close {background:transparent;color:var(--muted);border:0}
+/* Home reads across the laptop: team and next race, then leaders and cutoff. */
+.home-summary {display:flex;flex-wrap:wrap;gap:10px 24px;padding:10px 0;margin-bottom:12px;border-block:1px solid var(--line);font-size:12px;color:var(--muted)}
+.home-summary strong {color:var(--text);margin-left:6px;font-variant-numeric:tabular-nums;font-weight:600}
+.home-dashboard {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.home-drivers {grid-column:1/3;grid-row:1}
+.home-race {grid-column:3;grid-row:1}
+.home-standings {grid-column:1/3;grid-row:2}
+.home-latest {grid-column:3;grid-row:2}
+.home-recent {grid-column:1/3}
+.home-budget {grid-column:3}
+.home-dashboard .standings-panels {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-dashboard .race-card .action-form {flex-direction:column;align-items:stretch}
+.home-dashboard .race-card .action-form button {align-self:stretch}
+.home-dashboard .report-scroll {max-height:none}
+.home-dashboard .table-scroll {max-width:100%}
+.budget-lines {display:grid;grid-template-columns:1fr auto;gap:10px;font-size:12px;margin:12px 0}
+.budget-lines dt {color:var(--muted)}
+.budget-lines dd {margin:0;text-align:right;font-variant-numeric:tabular-nums}
+/* Recruitment keeps its real sortable, horizontally scrollable rating columns. */
+.market-page .workspace {grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.market-page .heading .team-summary {background:var(--surface);border-color:var(--line);border-radius:4px;padding:10px 13px;min-width:180px}
+.team-summary strong {font-size:22px}
+.preview,.market-page .preview {padding:14px;min-height:0;margin-bottom:12px}
+.market-page .preview h2 {font-size:21px}
+.market-page .overall .stars,.overall .stars {font-size:21px;color:var(--warning)}
+.stars {color:var(--warning)}
+.grades,.market-page .grades {margin-top:12px;padding-top:10px;gap:10px 0}
+.grade,.market-page .grade {color:var(--muted);font-size:11px;padding:0 7px;gap:5px}
+.grade b,.market-page .grade b {color:var(--text);font-size:17px}
+.roster-heading {padding:12px;gap:10px}
+.count {background:var(--raised);color:var(--muted)}
+.market-page table {min-width:1330px}
+.market-page th,.market-page td {padding:8px 9px}
+.market-page th {height:34px}
+.market-page td:first-child,.market-page th:first-child {background:var(--surface);min-width:160px;box-shadow:2px 0 3px #0002}
+.market-page th:first-child {background:var(--raised)}
+.market-page th[aria-sort]:not([aria-sort=none]) {background:var(--raised);color:var(--blue)}
+.market-page tr.selected td,.market-page tr:hover td {background:#2b3440}
+.market-page .rating-cell {color:var(--text);font-size:12px}
+.market-page .contract,.contract {padding:14px}
+.market-page .contract h2 {font-size:20px}
+.contract>p#selected-name {color:var(--blue);font-size:14px;padding-bottom:10px;margin-bottom:12px}
+.contract label {font-size:12px}
+.amount {font-size:25px}
+.amount-row {margin-top:12px}
+.chance-box {background:var(--raised);border-color:var(--line);border-radius:3px;margin:12px 0;padding:10px}
+.track {background:var(--line);height:5px;border-radius:2px}
+.track>div {background:var(--positive);border-radius:2px}
+.status {color:var(--positive);font-size:11px}
+.signed-status,.seat-note,.table-footer,#activity {color:var(--muted)}
+.offer-note {color:var(--warning)}
+.fine-print {font-size:11px;line-height:1.5}
+.activity {padding:12px;margin-top:12px}
+#activity span {background:var(--raised);border-radius:3px}
+.table-footer {font-size:11px;padding:10px;gap:10px}
+.page-footer {font-size:11px}
+@media(min-width:1100px){.market-page .grade{min-height:52px;font-size:11px}.market-page .grade b{font-size:18px}}
+@media(max-width:1100px){
+  .app-shell{grid-template-columns:140px minmax(0,1fr)}
+  .game-main{padding:14px}
+  .home-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-drivers{grid-column:1/-1;grid-row:1}.home-race{grid-column:1;grid-row:2}
+  .home-latest{grid-column:2;grid-row:2}.home-standings{grid-column:1/-1;grid-row:3}
+  .home-recent{grid-column:1/-1}.home-budget{grid-column:1/-1}
+  .market-page .workspace{grid-template-columns:minmax(0,1fr) 245px}
+}
+@media(max-width:850px){
+  .app-shell{grid-template-columns:1fr}.sidebar{padding:6px 10px;border-right:0;border-bottom:1px solid var(--line)}
+  .sidebar>.eyebrow,.sidebar-footer{display:none}.sidebar nav{display:flex;flex-wrap:wrap;gap:2px;overflow:visible}
+  .sidebar nav a{font-size:12px;padding:8px}.game-main{padding:12px}
+  .topbar{flex-wrap:wrap;padding:9px 12px;gap:10px}.topbar .edition{display:none}
+  .market-page .workspace{grid-template-columns:1fr}.market-page .contract{max-width:none}
+  .market-page .grades{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .two-columns,.profile-layout,.news-grid{grid-template-columns:1fr}
+  .home-dashboard .standings-panels{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .home-dashboard{display:flex;flex-direction:column}.home-dashboard>.card{width:100%}
+  .home-dashboard .standings-panels{grid-template-columns:1fr}
+  .header-controls{width:100%;justify-content:space-between}.header-controls select{max-width:135px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.padded{padding:12px}
+  .game-main h1{font-size:21px}.settings-grid{grid-template-columns:1fr}
+}
+@media(pointer:coarse){button,.button,.sidebar nav a,.tabs a{min-height:44px}input,select,textarea{font-size:16px!important}}
+
+/* Rating titles fit the same single-line slots across the recruitment spotlight. */
+.market-page .grades{grid-template-columns:repeat(9,minmax(0,1fr));gap:10px 0}
+.market-page .grade{white-space:nowrap;line-height:16px;min-height:46px;padding:0 7px;justify-content:start}
+.market-page .grade b{line-height:22px;margin-top:4px}
+.market-page th.rating-column,.market-page td.rating-cell{min-width:88px;width:88px;text-align:center}
+@media(max-width:1250px){.market-page .grades{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.market-page .grades{grid-template-columns:repeat(3,minmax(0,1fr))}.market-page .grade{padding:0 5px}}

@@ -1,0 +1,15 @@
+<section class="points-settings">
+  <label class="checkbox"><input id="custom-points" type="checkbox"> Custom race and stage points</label>
+  <div id="points-editors" hidden>
+    <p>Whole numbers, including zero. Add or remove scoring positions up to P43. Unlisted positions score zero.</p>
+    <div class="points-columns">
+    {% for key,label,defaults in [('finish','Race finish points',finish_defaults),('stage','Stage points',stage_defaults)] %}
+      <section class="points-editor" data-points-editor="{{ key }}" data-defaults="{{ defaults }}">
+        <h3>{{ label }}</h3><input type="hidden" name="{{ key }}_points" value="">
+        <div class="points-grid" aria-label="{{ label }}"></div>
+        <div class="points-actions"><button type="button" data-add-position>Add position +</button><button type="button" data-remove-position>Remove last −</button><span data-position-count aria-live="polite"></span></div>
+      </section>
+    {% endfor %}
+    </div>
+  </div>
+</section>

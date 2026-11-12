@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Single Race · Racing Manager</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='single_race.css') }}">
+<script id="race-config" type="application/json">{{ {'choices': choices, 'csrf': csrf}|tojson }}</script>
+<script src="{{ url_for('static', filename='single_race.js') }}" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('screen') }}">RM<span>RACING MANAGER</span></a><span class="edition">SINGLE RACE / 1.0</span><a href="{{ url_for('screen', page='career') }}">Career & saves ↗</a></header>
+<main>
+<div class="page-heading"><div><div class="eyebrow">THE PIT WALL</div><h1>Your race. Your calls.</h1><p>A live crew-chief experience. Watch the gaps, work the strategy, bring it home.</p></div><button id="show-setup" class="secondary">Race setup</button></div>
+<div id="error" role="alert" hidden></div>
+<section class="panel setup" id="setup-panel"><div><div class="eyebrow">BUILD YOUR RACE</div><h2>Take the headset.</h2><p>Existing series rosters, a qualifying grid, and a fresh race. Career progress is separate.</p></div>
+<form id="setup-form"><label>Series<select id="series" name="series"></select></label><label>Oval track<select id="track" name="track"></select></label><label>Your driver<select id="driver" name="driver"></select></label><label>Race laps<input id="laps" name="laps" type="number" min="10" max="400" value="400" required></label><label>Seed (optional)<input id="seed" name="seed" type="number" min="0" max="999999999" placeholder="Random"></label><button type="submit" class="primary">Build race →</button></form>
+<small>Daytona, Charlotte, Martinsville, Bristol and Darlington use OpenStreetMap track layouts. Other tracks use a schematic oval. Fuel is measured in green-flag laps; a full tank holds 22. Races pause when you leave this page.</small></section>
+<div id="race-workspace" hidden>
+<section class="race-bar panel"><div><span id="flag" class="flag">GREEN</span><strong id="race-title"></strong><span id="lap-count"></span></div><div class="playback"><button id="play" class="primary">▶ Run race</button><label class="inline">Speed<select id="speed" aria-label="Race playback speed"><option value="1">1×</option><option value="5">5×</option><option value="15" selected>15×</option><option value="30">30×</option></select></label><button id="next-event" class="secondary">Next event ↗</button></div></section>
+<div class="workspace">
+<div class="left-column">
+<section class="panel map-panel"><div class="panel-heading"><div><div class="eyebrow">LIVE CIRCUIT</div><h2 id="map-title">Race control</h2></div><span id="race-clock" class="mono">00:00</span></div>
+<div class="map-wrap"><svg id="race-map" viewBox="0 0 800 430" role="img" aria-label="Animated oval track and car positions">
+<defs><pattern id="grass" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28L28 0" stroke="#233d38" stroke-width="1"/></pattern><pattern id="checker" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eff5fc"/><path d="M0 0h6v6H0zM6 6h6v6H6z" fill="#162331"/></pattern></defs>
+<rect width="800" height="430" fill="#132b27"/><rect width="800" height="430" fill="url(#grass)"/>
+<path d="M260 335H540A120 120 0 0 0 540 95H260A120 120 0 0 0 260 335" fill="none" stroke="#536372" stroke-width="59"/>
+<path id="track-path" d="M400 335H540A120 120 0 0 0 540 95H260A120 120 0 0 0 260 335Z" fill="none" stroke="#263744" stroke-width="49"/>
+<path d="M260 335H540A120 120 0 0 0 540 95H260A120 120 0 0 0 260 335" fill="none" stroke="#9cadb644" stroke-width="1" stroke-dasharray="12 12"/>
+<path id="pit-path" d="M245 300Q245 270 280 270H520Q550 270 555 300" fill="none" stroke="#697781" stroke-width="18"/>
+<text x="400" y="248" text-anchor="middle" class="map-label">PIT ROAD</text><rect x="395" y="306" width="12" height="58" fill="url(#checker)"/>
+<text x="400" y="190" text-anchor="middle" class="infield-title">RACE CONTROL</text><text x="400" y="217" id="map-message" text-anchor="middle" class="map-label">Waiting for green</text>
+<g id="map-cars"></g></svg></div>
+<div class="map-footer"><span><i class="legend-dot"></i> Your car has a white outline</span><span>Schematic oval · click a car to inspect</span></div>
+<div id="inspect" class="inspect" hidden></div></section>
+<section class="panel driver-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR DRIVER</div><h2 id="player-name"></h2></div><strong id="player-position" class="position"></strong></div>
+<div class="telemetry"><div><span>FUEL RANGE</span><strong id="fuel-value"></strong><meter id="fuel-meter" min="0" max="55" low="5" optimum="55"></meter></div><div><span>TIRES</span><strong id="tire-value"></strong><meter id="tire-meter" min="0" max="100" low="30" optimum="100"></meter></div><div><span>HANDLING</span><strong id="handling-value"></strong><small id="last-lap"></small></div><div><span>STINT</span><strong id="tire-age"></strong><small id="stop-count"></small></div></div>
+<div class="control-label">DRIVING INSTRUCTIONS <span>Changes take effect immediately</span></div>
+<div class="mode-controls" id="mode-controls"><button data-mode="push">Push<small>Faster / more wear</small></button><button data-mode="balanced">Balanced<small>Normal pace</small></button><button data-mode="tires">Conserve tires<small>Longer tire life</small></button><button data-mode="fuel">Save fuel<small>Extend your range</small></button></div>
+<form id="pit-form"><div class="control-label">NEXT PIT STOP <span>Service begins at the next start/finish crossing</span></div><div class="pit-controls"><label>Tires<select id="pit-tires"><option value="four">Four tires</option><option value="two">Two tires</option><option value="none">Fuel only</option></select></label><label>Fuel target (laps)<input type="number" id="pit-fuel" min="0" max="55" step="0.5" value="55" required></label><label>Handling adjustment<select id="pit-adjust"><option value="none">No adjustment</option><option value="loosen">Loosen the car</option><option value="tighten">Tighten the car</option></select></label><button type="submit" class="primary" id="box">Box next lap</button><button type="button" id="cancel-pit" class="secondary">Cancel call</button></div><p id="pit-status" class="muted"></p></form></section>
+<section class="panel"><div class="panel-heading"><div><div class="eyebrow">THE RACE AS IT HAPPENS</div><h2>Race feed</h2></div><span id="caution-count"></span></div><div id="race-feed" class="race-feed"></div></section>
+</div>
+<div class="right-column"><section class="panel timing-panel"><div class="panel-heading"><div><div class="eyebrow">LIVE TIMING</div><h2 id="timing-title">Running order</h2></div><span class="live-dot"></span></div><div class="table-scroll" tabindex="0" aria-label="Live race standings"><table><thead><tr><th>P</th><th>Driver</th><th>Leader</th><th>Int.</th><th>Last lap</th><th>Tires</th></tr></thead><tbody id="standings"></tbody></table></div><p class="table-note">Estimated gaps · reference lap pace. PIT = servicing, BOX = queued, +L = laps down.</p></section>
+<section class="panel advisor-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR STRATEGIST</div><h2>The next move</h2></div><span class="advisor-mark">✦</span></div><div id="advice"></div><p class="table-note">Estimates use current pace, fuel burn and tire wear. Cautions and traffic can change the outcome.</p></section>
+<section id="recap" class="panel recap" hidden><div class="eyebrow">RACE COMPLETE</div><h2 id="recap-title"></h2><p id="recap-text"></p><button id="another-race" class="primary">Set up another race →</button></section></div></div></div>
+<footer>Racing Manager · Single Race 1.0 · Simplified strategy simulation; no stages, overtime, or official caution rules.</footer>
+</main></body></html>

@@ -1,0 +1,1721 @@
+
+
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>History · Racing Manager</title><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/market.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dashboard.css"><link rel="stylesheet" href="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.css"></head>
+<body><header class="topbar">
+  <a href="/" class="brand"><span class="brand-mark">R</span> RACING <b>MANAGER</b></a>
+  <span class="edition">2026 · MANAGER</span>
+  
+  <div class="header-controls">
+    <form method="get" action="/game/home">
+      <label class="sr-only" for="browse-series">Browse series</label>
+      <select id="browse-series" name="series" onchange="this.form.submit()">
+        <option value="cup" selected>Cup Series</option><option value="oreilly" >O&#39;Reilly Series</option><option value="trucks" >Truck Series</option><option value="arca" >ARCA</option>
+      </select><noscript><button>View</button></noscript>
+    </form>
+    
+    <form method="post" action="/market-action" class="header-sim-form">
+      <input type="hidden" name="csrf" value="c4bba78ef5dd3e254aa8dbde08bed5bf63f968427c2f6163"><input type="hidden" name="revision" value="1">
+      <input type="hidden" name="action" value="simulate"><input type="hidden" name="return_page" value="history">
+      <input type="hidden" name="return_query" value="">
+      <button class="primary" title="Advance every series using your current race approach; progress saves automatically.">Simulate next week →</button>
+    </form>
+    
+  </div>
+  
+</header>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="eyebrow">YOUR CAREER</div>
+  <nav aria-label="Main navigation">
+    
+    
+    
+    <a class="" href="/game/home?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></svg>Home</a>
+    
+    
+    
+    <a class="" href="/game/team?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4"/></svg>My Team</a>
+    
+    
+    
+    <a class="" href="/game/competition?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3M8 5H4v3a4 4 0 0 0 4 4M16 5h4v3a4 4 0 0 1-4 4M12 13v6M7 21h10M9 19h6"/></svg>Competition</a>
+    
+    
+    
+    <a class="" href="/game/news?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18H4V3M8 7h8M8 11h8M8 15h4M8 18h8"/></svg>News</a>
+    
+    
+    
+    <a class="current" href="/game/history?series=cup" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V11h4v10M10 21V3h4v18M16 21V7h4v14"/></svg>History</a>
+    
+    
+    
+    <a class="" href="/game/office?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3V7M8 7V3h8v4M3 12h18M10 12v3h4v-3"/></svg>Owner’s Office</a>
+    
+    
+    
+    <a class="" href="/game/career?series=cup" ><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4V3M8 3v6h8V3M8 21v-7h8v7"/></svg>Career &amp; saves</a>
+    
+  </nav>
+  <div class="sidebar-footer"><small>test</small><p>Season</p>
+    <form method="post" action="/market-action" class="action-form">
+      <input type="hidden" name="csrf" value="c4bba78ef5dd3e254aa8dbde08bed5bf63f968427c2f6163"><input type="hidden" name="revision" value="1">
+      <input type="hidden" name="action" value="save"><input type="hidden" name="return_page" value="history"><button>Save career</button>
+    </form><small>Game actions autosave.</small>
+  </div>
+</aside>
+<main class="game-main">
+
+
+<h1>History</h1><nav class="tabs" aria-label="History views"><a href="#race-history" class="active" data-panel="race-history">Race history</a><a href="#world-history" data-panel="world-history">World history</a></nav><section id="race-history" class="card padded tab-panel">
+<p class="empty-state">Nothing to show yet.</p></section><section id="world-history" class="tab-panel" hidden>
+<details class="section-gap"><summary>2025 championships · View historical stats</summary><div class="year-history-grid section-gap">
+<section class="card padded"><h3>Cup Series<small>Champion: Historic Driver 0</small></h3>
+
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Name <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Top5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Top10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Finish <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Historic Driver 0">
+<a href="/game/driver?series=cup&amp;id=archived-0&amp;view=career">Historic Driver 0</a>
+</td><td class="numeric " data-sort-value="1000">
+1000</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="2">
+2</td><td class=" " data-sort-value="Historic Driver 1">
+<a href="/game/driver?series=cup&amp;id=archived-1&amp;view=career">Historic Driver 1</a>
+</td><td class="numeric " data-sort-value="990">
+990</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="3">
+3</td><td class=" " data-sort-value="Historic Driver 2">
+<a href="/game/driver?series=cup&amp;id=archived-2&amp;view=career">Historic Driver 2</a>
+</td><td class="numeric " data-sort-value="980">
+980</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="4">
+4</td><td class=" " data-sort-value="Historic Driver 3">
+<a href="/game/driver?series=cup&amp;id=archived-3&amp;view=career">Historic Driver 3</a>
+</td><td class="numeric " data-sort-value="970">
+970</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="5">
+5</td><td class=" " data-sort-value="Historic Driver 4">
+<a href="/game/driver?series=cup&amp;id=archived-4&amp;view=career">Historic Driver 4</a>
+</td><td class="numeric " data-sort-value="960">
+960</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="6">
+6</td><td class=" " data-sort-value="Historic Driver 5">
+<a href="/game/driver?series=cup&amp;id=archived-5&amp;view=career">Historic Driver 5</a>
+</td><td class="numeric " data-sort-value="950">
+950</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="7">
+7</td><td class=" " data-sort-value="Historic Driver 6">
+<a href="/game/driver?series=cup&amp;id=archived-6&amp;view=career">Historic Driver 6</a>
+</td><td class="numeric " data-sort-value="940">
+940</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="8">
+8</td><td class=" " data-sort-value="Historic Driver 7">
+<a href="/game/driver?series=cup&amp;id=archived-7&amp;view=career">Historic Driver 7</a>
+</td><td class="numeric " data-sort-value="930">
+930</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="9">
+9</td><td class=" " data-sort-value="Historic Driver 8">
+<a href="/game/driver?series=cup&amp;id=archived-8&amp;view=career">Historic Driver 8</a>
+</td><td class="numeric " data-sort-value="920">
+920</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="10">
+10</td><td class=" " data-sort-value="Historic Driver 9">
+<a href="/game/driver?series=cup&amp;id=archived-9&amp;view=career">Historic Driver 9</a>
+</td><td class="numeric " data-sort-value="910">
+910</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="11">
+11</td><td class=" " data-sort-value="Historic Driver 10">
+<a href="/game/driver?series=cup&amp;id=archived-10&amp;view=career">Historic Driver 10</a>
+</td><td class="numeric " data-sort-value="900">
+900</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="12">
+12</td><td class=" " data-sort-value="Historic Driver 11">
+<a href="/game/driver?series=cup&amp;id=archived-11&amp;view=career">Historic Driver 11</a>
+</td><td class="numeric " data-sort-value="890">
+890</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="13">
+13</td><td class=" " data-sort-value="Historic Driver 12">
+<a href="/game/driver?series=cup&amp;id=archived-12&amp;view=career">Historic Driver 12</a>
+</td><td class="numeric " data-sort-value="880">
+880</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="14">
+14</td><td class=" " data-sort-value="Historic Driver 13">
+<a href="/game/driver?series=cup&amp;id=archived-13&amp;view=career">Historic Driver 13</a>
+</td><td class="numeric " data-sort-value="870">
+870</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="15">
+15</td><td class=" " data-sort-value="Historic Driver 14">
+<a href="/game/driver?series=cup&amp;id=archived-14&amp;view=career">Historic Driver 14</a>
+</td><td class="numeric " data-sort-value="860">
+860</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="16">
+16</td><td class=" " data-sort-value="Historic Driver 15">
+<a href="/game/driver?series=cup&amp;id=archived-15&amp;view=career">Historic Driver 15</a>
+</td><td class="numeric " data-sort-value="850">
+850</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="17">
+17</td><td class=" " data-sort-value="Historic Driver 16">
+<a href="/game/driver?series=cup&amp;id=archived-16&amp;view=career">Historic Driver 16</a>
+</td><td class="numeric " data-sort-value="840">
+840</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="18">
+18</td><td class=" " data-sort-value="Historic Driver 17">
+<a href="/game/driver?series=cup&amp;id=archived-17&amp;view=career">Historic Driver 17</a>
+</td><td class="numeric " data-sort-value="830">
+830</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="19">
+19</td><td class=" " data-sort-value="Historic Driver 18">
+<a href="/game/driver?series=cup&amp;id=archived-18&amp;view=career">Historic Driver 18</a>
+</td><td class="numeric " data-sort-value="820">
+820</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="20">
+20</td><td class=" " data-sort-value="Historic Driver 19">
+<a href="/game/driver?series=cup&amp;id=archived-19&amp;view=career">Historic Driver 19</a>
+</td><td class="numeric " data-sort-value="810">
+810</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="21">
+21</td><td class=" " data-sort-value="Historic Driver 20">
+<a href="/game/driver?series=cup&amp;id=archived-20&amp;view=career">Historic Driver 20</a>
+</td><td class="numeric " data-sort-value="800">
+800</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="22">
+22</td><td class=" " data-sort-value="Historic Driver 21">
+<a href="/game/driver?series=cup&amp;id=archived-21&amp;view=career">Historic Driver 21</a>
+</td><td class="numeric " data-sort-value="790">
+790</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="23">
+23</td><td class=" " data-sort-value="Historic Driver 22">
+<a href="/game/driver?series=cup&amp;id=archived-22&amp;view=career">Historic Driver 22</a>
+</td><td class="numeric " data-sort-value="780">
+780</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="24">
+24</td><td class=" " data-sort-value="Historic Driver 23">
+<a href="/game/driver?series=cup&amp;id=archived-23&amp;view=career">Historic Driver 23</a>
+</td><td class="numeric " data-sort-value="770">
+770</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="25">
+25</td><td class=" " data-sort-value="Historic Driver 24">
+<a href="/game/driver?series=cup&amp;id=archived-24&amp;view=career">Historic Driver 24</a>
+</td><td class="numeric " data-sort-value="760">
+760</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr></tbody></table></div>
+</section><section class="card padded"><h3>O&#39;Reilly Series<small>Champion: Historic Driver 0</small></h3>
+
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Name <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Top5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Top10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Finish <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Historic Driver 0">
+<a href="/game/driver?series=oreilly&amp;id=archived-0&amp;view=career">Historic Driver 0</a>
+</td><td class="numeric " data-sort-value="1000">
+1000</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="2">
+2</td><td class=" " data-sort-value="Historic Driver 1">
+<a href="/game/driver?series=oreilly&amp;id=archived-1&amp;view=career">Historic Driver 1</a>
+</td><td class="numeric " data-sort-value="990">
+990</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="3">
+3</td><td class=" " data-sort-value="Historic Driver 2">
+<a href="/game/driver?series=oreilly&amp;id=archived-2&amp;view=career">Historic Driver 2</a>
+</td><td class="numeric " data-sort-value="980">
+980</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="4">
+4</td><td class=" " data-sort-value="Historic Driver 3">
+<a href="/game/driver?series=oreilly&amp;id=archived-3&amp;view=career">Historic Driver 3</a>
+</td><td class="numeric " data-sort-value="970">
+970</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="5">
+5</td><td class=" " data-sort-value="Historic Driver 4">
+<a href="/game/driver?series=oreilly&amp;id=archived-4&amp;view=career">Historic Driver 4</a>
+</td><td class="numeric " data-sort-value="960">
+960</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="6">
+6</td><td class=" " data-sort-value="Historic Driver 5">
+<a href="/game/driver?series=oreilly&amp;id=archived-5&amp;view=career">Historic Driver 5</a>
+</td><td class="numeric " data-sort-value="950">
+950</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="7">
+7</td><td class=" " data-sort-value="Historic Driver 6">
+<a href="/game/driver?series=oreilly&amp;id=archived-6&amp;view=career">Historic Driver 6</a>
+</td><td class="numeric " data-sort-value="940">
+940</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="8">
+8</td><td class=" " data-sort-value="Historic Driver 7">
+<a href="/game/driver?series=oreilly&amp;id=archived-7&amp;view=career">Historic Driver 7</a>
+</td><td class="numeric " data-sort-value="930">
+930</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="9">
+9</td><td class=" " data-sort-value="Historic Driver 8">
+<a href="/game/driver?series=oreilly&amp;id=archived-8&amp;view=career">Historic Driver 8</a>
+</td><td class="numeric " data-sort-value="920">
+920</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="10">
+10</td><td class=" " data-sort-value="Historic Driver 9">
+<a href="/game/driver?series=oreilly&amp;id=archived-9&amp;view=career">Historic Driver 9</a>
+</td><td class="numeric " data-sort-value="910">
+910</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="11">
+11</td><td class=" " data-sort-value="Historic Driver 10">
+<a href="/game/driver?series=oreilly&amp;id=archived-10&amp;view=career">Historic Driver 10</a>
+</td><td class="numeric " data-sort-value="900">
+900</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="12">
+12</td><td class=" " data-sort-value="Historic Driver 11">
+<a href="/game/driver?series=oreilly&amp;id=archived-11&amp;view=career">Historic Driver 11</a>
+</td><td class="numeric " data-sort-value="890">
+890</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="13">
+13</td><td class=" " data-sort-value="Historic Driver 12">
+<a href="/game/driver?series=oreilly&amp;id=archived-12&amp;view=career">Historic Driver 12</a>
+</td><td class="numeric " data-sort-value="880">
+880</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="14">
+14</td><td class=" " data-sort-value="Historic Driver 13">
+<a href="/game/driver?series=oreilly&amp;id=archived-13&amp;view=career">Historic Driver 13</a>
+</td><td class="numeric " data-sort-value="870">
+870</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="15">
+15</td><td class=" " data-sort-value="Historic Driver 14">
+<a href="/game/driver?series=oreilly&amp;id=archived-14&amp;view=career">Historic Driver 14</a>
+</td><td class="numeric " data-sort-value="860">
+860</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="16">
+16</td><td class=" " data-sort-value="Historic Driver 15">
+<a href="/game/driver?series=oreilly&amp;id=archived-15&amp;view=career">Historic Driver 15</a>
+</td><td class="numeric " data-sort-value="850">
+850</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="17">
+17</td><td class=" " data-sort-value="Historic Driver 16">
+<a href="/game/driver?series=oreilly&amp;id=archived-16&amp;view=career">Historic Driver 16</a>
+</td><td class="numeric " data-sort-value="840">
+840</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="18">
+18</td><td class=" " data-sort-value="Historic Driver 17">
+<a href="/game/driver?series=oreilly&amp;id=archived-17&amp;view=career">Historic Driver 17</a>
+</td><td class="numeric " data-sort-value="830">
+830</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="19">
+19</td><td class=" " data-sort-value="Historic Driver 18">
+<a href="/game/driver?series=oreilly&amp;id=archived-18&amp;view=career">Historic Driver 18</a>
+</td><td class="numeric " data-sort-value="820">
+820</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="20">
+20</td><td class=" " data-sort-value="Historic Driver 19">
+<a href="/game/driver?series=oreilly&amp;id=archived-19&amp;view=career">Historic Driver 19</a>
+</td><td class="numeric " data-sort-value="810">
+810</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="21">
+21</td><td class=" " data-sort-value="Historic Driver 20">
+<a href="/game/driver?series=oreilly&amp;id=archived-20&amp;view=career">Historic Driver 20</a>
+</td><td class="numeric " data-sort-value="800">
+800</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="22">
+22</td><td class=" " data-sort-value="Historic Driver 21">
+<a href="/game/driver?series=oreilly&amp;id=archived-21&amp;view=career">Historic Driver 21</a>
+</td><td class="numeric " data-sort-value="790">
+790</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="23">
+23</td><td class=" " data-sort-value="Historic Driver 22">
+<a href="/game/driver?series=oreilly&amp;id=archived-22&amp;view=career">Historic Driver 22</a>
+</td><td class="numeric " data-sort-value="780">
+780</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="24">
+24</td><td class=" " data-sort-value="Historic Driver 23">
+<a href="/game/driver?series=oreilly&amp;id=archived-23&amp;view=career">Historic Driver 23</a>
+</td><td class="numeric " data-sort-value="770">
+770</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="25">
+25</td><td class=" " data-sort-value="Historic Driver 24">
+<a href="/game/driver?series=oreilly&amp;id=archived-24&amp;view=career">Historic Driver 24</a>
+</td><td class="numeric " data-sort-value="760">
+760</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr></tbody></table></div>
+</section><section class="card padded"><h3>Truck Series<small>Champion: Historic Driver 0</small></h3>
+
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Name <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Top5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Top10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Finish <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Historic Driver 0">
+<a href="/game/driver?series=trucks&amp;id=archived-0&amp;view=career">Historic Driver 0</a>
+</td><td class="numeric " data-sort-value="1000">
+1000</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="2">
+2</td><td class=" " data-sort-value="Historic Driver 1">
+<a href="/game/driver?series=trucks&amp;id=archived-1&amp;view=career">Historic Driver 1</a>
+</td><td class="numeric " data-sort-value="990">
+990</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="3">
+3</td><td class=" " data-sort-value="Historic Driver 2">
+<a href="/game/driver?series=trucks&amp;id=archived-2&amp;view=career">Historic Driver 2</a>
+</td><td class="numeric " data-sort-value="980">
+980</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="4">
+4</td><td class=" " data-sort-value="Historic Driver 3">
+<a href="/game/driver?series=trucks&amp;id=archived-3&amp;view=career">Historic Driver 3</a>
+</td><td class="numeric " data-sort-value="970">
+970</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="5">
+5</td><td class=" " data-sort-value="Historic Driver 4">
+<a href="/game/driver?series=trucks&amp;id=archived-4&amp;view=career">Historic Driver 4</a>
+</td><td class="numeric " data-sort-value="960">
+960</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="6">
+6</td><td class=" " data-sort-value="Historic Driver 5">
+<a href="/game/driver?series=trucks&amp;id=archived-5&amp;view=career">Historic Driver 5</a>
+</td><td class="numeric " data-sort-value="950">
+950</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="7">
+7</td><td class=" " data-sort-value="Historic Driver 6">
+<a href="/game/driver?series=trucks&amp;id=archived-6&amp;view=career">Historic Driver 6</a>
+</td><td class="numeric " data-sort-value="940">
+940</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="8">
+8</td><td class=" " data-sort-value="Historic Driver 7">
+<a href="/game/driver?series=trucks&amp;id=archived-7&amp;view=career">Historic Driver 7</a>
+</td><td class="numeric " data-sort-value="930">
+930</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="9">
+9</td><td class=" " data-sort-value="Historic Driver 8">
+<a href="/game/driver?series=trucks&amp;id=archived-8&amp;view=career">Historic Driver 8</a>
+</td><td class="numeric " data-sort-value="920">
+920</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="10">
+10</td><td class=" " data-sort-value="Historic Driver 9">
+<a href="/game/driver?series=trucks&amp;id=archived-9&amp;view=career">Historic Driver 9</a>
+</td><td class="numeric " data-sort-value="910">
+910</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="11">
+11</td><td class=" " data-sort-value="Historic Driver 10">
+<a href="/game/driver?series=trucks&amp;id=archived-10&amp;view=career">Historic Driver 10</a>
+</td><td class="numeric " data-sort-value="900">
+900</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="12">
+12</td><td class=" " data-sort-value="Historic Driver 11">
+<a href="/game/driver?series=trucks&amp;id=archived-11&amp;view=career">Historic Driver 11</a>
+</td><td class="numeric " data-sort-value="890">
+890</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="13">
+13</td><td class=" " data-sort-value="Historic Driver 12">
+<a href="/game/driver?series=trucks&amp;id=archived-12&amp;view=career">Historic Driver 12</a>
+</td><td class="numeric " data-sort-value="880">
+880</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="14">
+14</td><td class=" " data-sort-value="Historic Driver 13">
+<a href="/game/driver?series=trucks&amp;id=archived-13&amp;view=career">Historic Driver 13</a>
+</td><td class="numeric " data-sort-value="870">
+870</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="15">
+15</td><td class=" " data-sort-value="Historic Driver 14">
+<a href="/game/driver?series=trucks&amp;id=archived-14&amp;view=career">Historic Driver 14</a>
+</td><td class="numeric " data-sort-value="860">
+860</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="16">
+16</td><td class=" " data-sort-value="Historic Driver 15">
+<a href="/game/driver?series=trucks&amp;id=archived-15&amp;view=career">Historic Driver 15</a>
+</td><td class="numeric " data-sort-value="850">
+850</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="17">
+17</td><td class=" " data-sort-value="Historic Driver 16">
+<a href="/game/driver?series=trucks&amp;id=archived-16&amp;view=career">Historic Driver 16</a>
+</td><td class="numeric " data-sort-value="840">
+840</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="18">
+18</td><td class=" " data-sort-value="Historic Driver 17">
+<a href="/game/driver?series=trucks&amp;id=archived-17&amp;view=career">Historic Driver 17</a>
+</td><td class="numeric " data-sort-value="830">
+830</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="19">
+19</td><td class=" " data-sort-value="Historic Driver 18">
+<a href="/game/driver?series=trucks&amp;id=archived-18&amp;view=career">Historic Driver 18</a>
+</td><td class="numeric " data-sort-value="820">
+820</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="20">
+20</td><td class=" " data-sort-value="Historic Driver 19">
+<a href="/game/driver?series=trucks&amp;id=archived-19&amp;view=career">Historic Driver 19</a>
+</td><td class="numeric " data-sort-value="810">
+810</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="21">
+21</td><td class=" " data-sort-value="Historic Driver 20">
+<a href="/game/driver?series=trucks&amp;id=archived-20&amp;view=career">Historic Driver 20</a>
+</td><td class="numeric " data-sort-value="800">
+800</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="22">
+22</td><td class=" " data-sort-value="Historic Driver 21">
+<a href="/game/driver?series=trucks&amp;id=archived-21&amp;view=career">Historic Driver 21</a>
+</td><td class="numeric " data-sort-value="790">
+790</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="23">
+23</td><td class=" " data-sort-value="Historic Driver 22">
+<a href="/game/driver?series=trucks&amp;id=archived-22&amp;view=career">Historic Driver 22</a>
+</td><td class="numeric " data-sort-value="780">
+780</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="24">
+24</td><td class=" " data-sort-value="Historic Driver 23">
+<a href="/game/driver?series=trucks&amp;id=archived-23&amp;view=career">Historic Driver 23</a>
+</td><td class="numeric " data-sort-value="770">
+770</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="25">
+25</td><td class=" " data-sort-value="Historic Driver 24">
+<a href="/game/driver?series=trucks&amp;id=archived-24&amp;view=career">Historic Driver 24</a>
+</td><td class="numeric " data-sort-value="760">
+760</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr></tbody></table></div>
+</section><section class="card padded"><h3>ARCA<small>Champion: Historic Driver 0</small></h3>
+
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Name <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Top5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Top10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Finish <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Historic Driver 0">
+<a href="/game/driver?series=arca&amp;id=archived-0&amp;view=career">Historic Driver 0</a>
+</td><td class="numeric " data-sort-value="1000">
+1000</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="2">
+2</td><td class=" " data-sort-value="Historic Driver 1">
+<a href="/game/driver?series=arca&amp;id=archived-1&amp;view=career">Historic Driver 1</a>
+</td><td class="numeric " data-sort-value="990">
+990</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="3">
+3</td><td class=" " data-sort-value="Historic Driver 2">
+<a href="/game/driver?series=arca&amp;id=archived-2&amp;view=career">Historic Driver 2</a>
+</td><td class="numeric " data-sort-value="980">
+980</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="4">
+4</td><td class=" " data-sort-value="Historic Driver 3">
+<a href="/game/driver?series=arca&amp;id=archived-3&amp;view=career">Historic Driver 3</a>
+</td><td class="numeric " data-sort-value="970">
+970</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="5">
+5</td><td class=" " data-sort-value="Historic Driver 4">
+<a href="/game/driver?series=arca&amp;id=archived-4&amp;view=career">Historic Driver 4</a>
+</td><td class="numeric " data-sort-value="960">
+960</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="6">
+6</td><td class=" " data-sort-value="Historic Driver 5">
+<a href="/game/driver?series=arca&amp;id=archived-5&amp;view=career">Historic Driver 5</a>
+</td><td class="numeric " data-sort-value="950">
+950</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="7">
+7</td><td class=" " data-sort-value="Historic Driver 6">
+<a href="/game/driver?series=arca&amp;id=archived-6&amp;view=career">Historic Driver 6</a>
+</td><td class="numeric " data-sort-value="940">
+940</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="8">
+8</td><td class=" " data-sort-value="Historic Driver 7">
+<a href="/game/driver?series=arca&amp;id=archived-7&amp;view=career">Historic Driver 7</a>
+</td><td class="numeric " data-sort-value="930">
+930</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="9">
+9</td><td class=" " data-sort-value="Historic Driver 8">
+<a href="/game/driver?series=arca&amp;id=archived-8&amp;view=career">Historic Driver 8</a>
+</td><td class="numeric " data-sort-value="920">
+920</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="10">
+10</td><td class=" " data-sort-value="Historic Driver 9">
+<a href="/game/driver?series=arca&amp;id=archived-9&amp;view=career">Historic Driver 9</a>
+</td><td class="numeric " data-sort-value="910">
+910</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="11">
+11</td><td class=" " data-sort-value="Historic Driver 10">
+<a href="/game/driver?series=arca&amp;id=archived-10&amp;view=career">Historic Driver 10</a>
+</td><td class="numeric " data-sort-value="900">
+900</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="12">
+12</td><td class=" " data-sort-value="Historic Driver 11">
+<a href="/game/driver?series=arca&amp;id=archived-11&amp;view=career">Historic Driver 11</a>
+</td><td class="numeric " data-sort-value="890">
+890</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="13">
+13</td><td class=" " data-sort-value="Historic Driver 12">
+<a href="/game/driver?series=arca&amp;id=archived-12&amp;view=career">Historic Driver 12</a>
+</td><td class="numeric " data-sort-value="880">
+880</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="14">
+14</td><td class=" " data-sort-value="Historic Driver 13">
+<a href="/game/driver?series=arca&amp;id=archived-13&amp;view=career">Historic Driver 13</a>
+</td><td class="numeric " data-sort-value="870">
+870</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="15">
+15</td><td class=" " data-sort-value="Historic Driver 14">
+<a href="/game/driver?series=arca&amp;id=archived-14&amp;view=career">Historic Driver 14</a>
+</td><td class="numeric " data-sort-value="860">
+860</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="16">
+16</td><td class=" " data-sort-value="Historic Driver 15">
+<a href="/game/driver?series=arca&amp;id=archived-15&amp;view=career">Historic Driver 15</a>
+</td><td class="numeric " data-sort-value="850">
+850</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="17">
+17</td><td class=" " data-sort-value="Historic Driver 16">
+<a href="/game/driver?series=arca&amp;id=archived-16&amp;view=career">Historic Driver 16</a>
+</td><td class="numeric " data-sort-value="840">
+840</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="18">
+18</td><td class=" " data-sort-value="Historic Driver 17">
+<a href="/game/driver?series=arca&amp;id=archived-17&amp;view=career">Historic Driver 17</a>
+</td><td class="numeric " data-sort-value="830">
+830</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="19">
+19</td><td class=" " data-sort-value="Historic Driver 18">
+<a href="/game/driver?series=arca&amp;id=archived-18&amp;view=career">Historic Driver 18</a>
+</td><td class="numeric " data-sort-value="820">
+820</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="20">
+20</td><td class=" " data-sort-value="Historic Driver 19">
+<a href="/game/driver?series=arca&amp;id=archived-19&amp;view=career">Historic Driver 19</a>
+</td><td class="numeric " data-sort-value="810">
+810</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="21">
+21</td><td class=" " data-sort-value="Historic Driver 20">
+<a href="/game/driver?series=arca&amp;id=archived-20&amp;view=career">Historic Driver 20</a>
+</td><td class="numeric " data-sort-value="800">
+800</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="22">
+22</td><td class=" " data-sort-value="Historic Driver 21">
+<a href="/game/driver?series=arca&amp;id=archived-21&amp;view=career">Historic Driver 21</a>
+</td><td class="numeric " data-sort-value="790">
+790</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="23">
+23</td><td class=" " data-sort-value="Historic Driver 22">
+<a href="/game/driver?series=arca&amp;id=archived-22&amp;view=career">Historic Driver 22</a>
+</td><td class="numeric " data-sort-value="780">
+780</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="24">
+24</td><td class=" " data-sort-value="Historic Driver 23">
+<a href="/game/driver?series=arca&amp;id=archived-23&amp;view=career">Historic Driver 23</a>
+</td><td class="numeric " data-sort-value="770">
+770</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="25">
+25</td><td class=" " data-sort-value="Historic Driver 24">
+<a href="/game/driver?series=arca&amp;id=archived-24&amp;view=career">Historic Driver 24</a>
+</td><td class="numeric " data-sort-value="760">
+760</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr></tbody></table></div>
+</section>
+</div></details>
+<details class="section-gap"><summary>2024 championships · View historical stats</summary><div class="year-history-grid section-gap">
+<section class="card padded"><h3>Cup Series<small>Champion: Historic Driver 0</small></h3>
+
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Name <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Top5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Top10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Finish <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Historic Driver 0">
+<a href="/game/driver?series=cup&amp;id=archived-0&amp;view=career">Historic Driver 0</a>
+</td><td class="numeric " data-sort-value="1000">
+1000</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="2">
+2</td><td class=" " data-sort-value="Historic Driver 1">
+<a href="/game/driver?series=cup&amp;id=archived-1&amp;view=career">Historic Driver 1</a>
+</td><td class="numeric " data-sort-value="990">
+990</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="3">
+3</td><td class=" " data-sort-value="Historic Driver 2">
+<a href="/game/driver?series=cup&amp;id=archived-2&amp;view=career">Historic Driver 2</a>
+</td><td class="numeric " data-sort-value="980">
+980</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="4">
+4</td><td class=" " data-sort-value="Historic Driver 3">
+<a href="/game/driver?series=cup&amp;id=archived-3&amp;view=career">Historic Driver 3</a>
+</td><td class="numeric " data-sort-value="970">
+970</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="5">
+5</td><td class=" " data-sort-value="Historic Driver 4">
+<a href="/game/driver?series=cup&amp;id=archived-4&amp;view=career">Historic Driver 4</a>
+</td><td class="numeric " data-sort-value="960">
+960</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="6">
+6</td><td class=" " data-sort-value="Historic Driver 5">
+<a href="/game/driver?series=cup&amp;id=archived-5&amp;view=career">Historic Driver 5</a>
+</td><td class="numeric " data-sort-value="950">
+950</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="7">
+7</td><td class=" " data-sort-value="Historic Driver 6">
+<a href="/game/driver?series=cup&amp;id=archived-6&amp;view=career">Historic Driver 6</a>
+</td><td class="numeric " data-sort-value="940">
+940</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="8">
+8</td><td class=" " data-sort-value="Historic Driver 7">
+<a href="/game/driver?series=cup&amp;id=archived-7&amp;view=career">Historic Driver 7</a>
+</td><td class="numeric " data-sort-value="930">
+930</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="9">
+9</td><td class=" " data-sort-value="Historic Driver 8">
+<a href="/game/driver?series=cup&amp;id=archived-8&amp;view=career">Historic Driver 8</a>
+</td><td class="numeric " data-sort-value="920">
+920</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="10">
+10</td><td class=" " data-sort-value="Historic Driver 9">
+<a href="/game/driver?series=cup&amp;id=archived-9&amp;view=career">Historic Driver 9</a>
+</td><td class="numeric " data-sort-value="910">
+910</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="11">
+11</td><td class=" " data-sort-value="Historic Driver 10">
+<a href="/game/driver?series=cup&amp;id=archived-10&amp;view=career">Historic Driver 10</a>
+</td><td class="numeric " data-sort-value="900">
+900</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="12">
+12</td><td class=" " data-sort-value="Historic Driver 11">
+<a href="/game/driver?series=cup&amp;id=archived-11&amp;view=career">Historic Driver 11</a>
+</td><td class="numeric " data-sort-value="890">
+890</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="13">
+13</td><td class=" " data-sort-value="Historic Driver 12">
+<a href="/game/driver?series=cup&amp;id=archived-12&amp;view=career">Historic Driver 12</a>
+</td><td class="numeric " data-sort-value="880">
+880</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="14">
+14</td><td class=" " data-sort-value="Historic Driver 13">
+<a href="/game/driver?series=cup&amp;id=archived-13&amp;view=career">Historic Driver 13</a>
+</td><td class="numeric " data-sort-value="870">
+870</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="15">
+15</td><td class=" " data-sort-value="Historic Driver 14">
+<a href="/game/driver?series=cup&amp;id=archived-14&amp;view=career">Historic Driver 14</a>
+</td><td class="numeric " data-sort-value="860">
+860</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="16">
+16</td><td class=" " data-sort-value="Historic Driver 15">
+<a href="/game/driver?series=cup&amp;id=archived-15&amp;view=career">Historic Driver 15</a>
+</td><td class="numeric " data-sort-value="850">
+850</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="17">
+17</td><td class=" " data-sort-value="Historic Driver 16">
+<a href="/game/driver?series=cup&amp;id=archived-16&amp;view=career">Historic Driver 16</a>
+</td><td class="numeric " data-sort-value="840">
+840</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="18">
+18</td><td class=" " data-sort-value="Historic Driver 17">
+<a href="/game/driver?series=cup&amp;id=archived-17&amp;view=career">Historic Driver 17</a>
+</td><td class="numeric " data-sort-value="830">
+830</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="19">
+19</td><td class=" " data-sort-value="Historic Driver 18">
+<a href="/game/driver?series=cup&amp;id=archived-18&amp;view=career">Historic Driver 18</a>
+</td><td class="numeric " data-sort-value="820">
+820</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="20">
+20</td><td class=" " data-sort-value="Historic Driver 19">
+<a href="/game/driver?series=cup&amp;id=archived-19&amp;view=career">Historic Driver 19</a>
+</td><td class="numeric " data-sort-value="810">
+810</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="21">
+21</td><td class=" " data-sort-value="Historic Driver 20">
+<a href="/game/driver?series=cup&amp;id=archived-20&amp;view=career">Historic Driver 20</a>
+</td><td class="numeric " data-sort-value="800">
+800</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="22">
+22</td><td class=" " data-sort-value="Historic Driver 21">
+<a href="/game/driver?series=cup&amp;id=archived-21&amp;view=career">Historic Driver 21</a>
+</td><td class="numeric " data-sort-value="790">
+790</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="23">
+23</td><td class=" " data-sort-value="Historic Driver 22">
+<a href="/game/driver?series=cup&amp;id=archived-22&amp;view=career">Historic Driver 22</a>
+</td><td class="numeric " data-sort-value="780">
+780</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="24">
+24</td><td class=" " data-sort-value="Historic Driver 23">
+<a href="/game/driver?series=cup&amp;id=archived-23&amp;view=career">Historic Driver 23</a>
+</td><td class="numeric " data-sort-value="770">
+770</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="25">
+25</td><td class=" " data-sort-value="Historic Driver 24">
+<a href="/game/driver?series=cup&amp;id=archived-24&amp;view=career">Historic Driver 24</a>
+</td><td class="numeric " data-sort-value="760">
+760</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr></tbody></table></div>
+</section><section class="card padded"><h3>O&#39;Reilly Series<small>Champion: Historic Driver 0</small></h3>
+
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Name <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Top5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Top10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Finish <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Historic Driver 0">
+<a href="/game/driver?series=oreilly&amp;id=archived-0&amp;view=career">Historic Driver 0</a>
+</td><td class="numeric " data-sort-value="1000">
+1000</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="2">
+2</td><td class=" " data-sort-value="Historic Driver 1">
+<a href="/game/driver?series=oreilly&amp;id=archived-1&amp;view=career">Historic Driver 1</a>
+</td><td class="numeric " data-sort-value="990">
+990</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="3">
+3</td><td class=" " data-sort-value="Historic Driver 2">
+<a href="/game/driver?series=oreilly&amp;id=archived-2&amp;view=career">Historic Driver 2</a>
+</td><td class="numeric " data-sort-value="980">
+980</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="4">
+4</td><td class=" " data-sort-value="Historic Driver 3">
+<a href="/game/driver?series=oreilly&amp;id=archived-3&amp;view=career">Historic Driver 3</a>
+</td><td class="numeric " data-sort-value="970">
+970</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="5">
+5</td><td class=" " data-sort-value="Historic Driver 4">
+<a href="/game/driver?series=oreilly&amp;id=archived-4&amp;view=career">Historic Driver 4</a>
+</td><td class="numeric " data-sort-value="960">
+960</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="6">
+6</td><td class=" " data-sort-value="Historic Driver 5">
+<a href="/game/driver?series=oreilly&amp;id=archived-5&amp;view=career">Historic Driver 5</a>
+</td><td class="numeric " data-sort-value="950">
+950</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="7">
+7</td><td class=" " data-sort-value="Historic Driver 6">
+<a href="/game/driver?series=oreilly&amp;id=archived-6&amp;view=career">Historic Driver 6</a>
+</td><td class="numeric " data-sort-value="940">
+940</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="8">
+8</td><td class=" " data-sort-value="Historic Driver 7">
+<a href="/game/driver?series=oreilly&amp;id=archived-7&amp;view=career">Historic Driver 7</a>
+</td><td class="numeric " data-sort-value="930">
+930</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="9">
+9</td><td class=" " data-sort-value="Historic Driver 8">
+<a href="/game/driver?series=oreilly&amp;id=archived-8&amp;view=career">Historic Driver 8</a>
+</td><td class="numeric " data-sort-value="920">
+920</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="10">
+10</td><td class=" " data-sort-value="Historic Driver 9">
+<a href="/game/driver?series=oreilly&amp;id=archived-9&amp;view=career">Historic Driver 9</a>
+</td><td class="numeric " data-sort-value="910">
+910</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="11">
+11</td><td class=" " data-sort-value="Historic Driver 10">
+<a href="/game/driver?series=oreilly&amp;id=archived-10&amp;view=career">Historic Driver 10</a>
+</td><td class="numeric " data-sort-value="900">
+900</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="12">
+12</td><td class=" " data-sort-value="Historic Driver 11">
+<a href="/game/driver?series=oreilly&amp;id=archived-11&amp;view=career">Historic Driver 11</a>
+</td><td class="numeric " data-sort-value="890">
+890</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="13">
+13</td><td class=" " data-sort-value="Historic Driver 12">
+<a href="/game/driver?series=oreilly&amp;id=archived-12&amp;view=career">Historic Driver 12</a>
+</td><td class="numeric " data-sort-value="880">
+880</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="14">
+14</td><td class=" " data-sort-value="Historic Driver 13">
+<a href="/game/driver?series=oreilly&amp;id=archived-13&amp;view=career">Historic Driver 13</a>
+</td><td class="numeric " data-sort-value="870">
+870</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="15">
+15</td><td class=" " data-sort-value="Historic Driver 14">
+<a href="/game/driver?series=oreilly&amp;id=archived-14&amp;view=career">Historic Driver 14</a>
+</td><td class="numeric " data-sort-value="860">
+860</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="16">
+16</td><td class=" " data-sort-value="Historic Driver 15">
+<a href="/game/driver?series=oreilly&amp;id=archived-15&amp;view=career">Historic Driver 15</a>
+</td><td class="numeric " data-sort-value="850">
+850</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="17">
+17</td><td class=" " data-sort-value="Historic Driver 16">
+<a href="/game/driver?series=oreilly&amp;id=archived-16&amp;view=career">Historic Driver 16</a>
+</td><td class="numeric " data-sort-value="840">
+840</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="18">
+18</td><td class=" " data-sort-value="Historic Driver 17">
+<a href="/game/driver?series=oreilly&amp;id=archived-17&amp;view=career">Historic Driver 17</a>
+</td><td class="numeric " data-sort-value="830">
+830</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="19">
+19</td><td class=" " data-sort-value="Historic Driver 18">
+<a href="/game/driver?series=oreilly&amp;id=archived-18&amp;view=career">Historic Driver 18</a>
+</td><td class="numeric " data-sort-value="820">
+820</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="20">
+20</td><td class=" " data-sort-value="Historic Driver 19">
+<a href="/game/driver?series=oreilly&amp;id=archived-19&amp;view=career">Historic Driver 19</a>
+</td><td class="numeric " data-sort-value="810">
+810</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="21">
+21</td><td class=" " data-sort-value="Historic Driver 20">
+<a href="/game/driver?series=oreilly&amp;id=archived-20&amp;view=career">Historic Driver 20</a>
+</td><td class="numeric " data-sort-value="800">
+800</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="22">
+22</td><td class=" " data-sort-value="Historic Driver 21">
+<a href="/game/driver?series=oreilly&amp;id=archived-21&amp;view=career">Historic Driver 21</a>
+</td><td class="numeric " data-sort-value="790">
+790</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="23">
+23</td><td class=" " data-sort-value="Historic Driver 22">
+<a href="/game/driver?series=oreilly&amp;id=archived-22&amp;view=career">Historic Driver 22</a>
+</td><td class="numeric " data-sort-value="780">
+780</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="24">
+24</td><td class=" " data-sort-value="Historic Driver 23">
+<a href="/game/driver?series=oreilly&amp;id=archived-23&amp;view=career">Historic Driver 23</a>
+</td><td class="numeric " data-sort-value="770">
+770</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="25">
+25</td><td class=" " data-sort-value="Historic Driver 24">
+<a href="/game/driver?series=oreilly&amp;id=archived-24&amp;view=career">Historic Driver 24</a>
+</td><td class="numeric " data-sort-value="760">
+760</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr></tbody></table></div>
+</section><section class="card padded"><h3>Truck Series<small>Champion: Historic Driver 0</small></h3>
+
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Name <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Top5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Top10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Finish <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Historic Driver 0">
+<a href="/game/driver?series=trucks&amp;id=archived-0&amp;view=career">Historic Driver 0</a>
+</td><td class="numeric " data-sort-value="1000">
+1000</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="2">
+2</td><td class=" " data-sort-value="Historic Driver 1">
+<a href="/game/driver?series=trucks&amp;id=archived-1&amp;view=career">Historic Driver 1</a>
+</td><td class="numeric " data-sort-value="990">
+990</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="3">
+3</td><td class=" " data-sort-value="Historic Driver 2">
+<a href="/game/driver?series=trucks&amp;id=archived-2&amp;view=career">Historic Driver 2</a>
+</td><td class="numeric " data-sort-value="980">
+980</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="4">
+4</td><td class=" " data-sort-value="Historic Driver 3">
+<a href="/game/driver?series=trucks&amp;id=archived-3&amp;view=career">Historic Driver 3</a>
+</td><td class="numeric " data-sort-value="970">
+970</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="5">
+5</td><td class=" " data-sort-value="Historic Driver 4">
+<a href="/game/driver?series=trucks&amp;id=archived-4&amp;view=career">Historic Driver 4</a>
+</td><td class="numeric " data-sort-value="960">
+960</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="6">
+6</td><td class=" " data-sort-value="Historic Driver 5">
+<a href="/game/driver?series=trucks&amp;id=archived-5&amp;view=career">Historic Driver 5</a>
+</td><td class="numeric " data-sort-value="950">
+950</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="7">
+7</td><td class=" " data-sort-value="Historic Driver 6">
+<a href="/game/driver?series=trucks&amp;id=archived-6&amp;view=career">Historic Driver 6</a>
+</td><td class="numeric " data-sort-value="940">
+940</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="8">
+8</td><td class=" " data-sort-value="Historic Driver 7">
+<a href="/game/driver?series=trucks&amp;id=archived-7&amp;view=career">Historic Driver 7</a>
+</td><td class="numeric " data-sort-value="930">
+930</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="9">
+9</td><td class=" " data-sort-value="Historic Driver 8">
+<a href="/game/driver?series=trucks&amp;id=archived-8&amp;view=career">Historic Driver 8</a>
+</td><td class="numeric " data-sort-value="920">
+920</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="10">
+10</td><td class=" " data-sort-value="Historic Driver 9">
+<a href="/game/driver?series=trucks&amp;id=archived-9&amp;view=career">Historic Driver 9</a>
+</td><td class="numeric " data-sort-value="910">
+910</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="11">
+11</td><td class=" " data-sort-value="Historic Driver 10">
+<a href="/game/driver?series=trucks&amp;id=archived-10&amp;view=career">Historic Driver 10</a>
+</td><td class="numeric " data-sort-value="900">
+900</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="12">
+12</td><td class=" " data-sort-value="Historic Driver 11">
+<a href="/game/driver?series=trucks&amp;id=archived-11&amp;view=career">Historic Driver 11</a>
+</td><td class="numeric " data-sort-value="890">
+890</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="13">
+13</td><td class=" " data-sort-value="Historic Driver 12">
+<a href="/game/driver?series=trucks&amp;id=archived-12&amp;view=career">Historic Driver 12</a>
+</td><td class="numeric " data-sort-value="880">
+880</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="14">
+14</td><td class=" " data-sort-value="Historic Driver 13">
+<a href="/game/driver?series=trucks&amp;id=archived-13&amp;view=career">Historic Driver 13</a>
+</td><td class="numeric " data-sort-value="870">
+870</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="15">
+15</td><td class=" " data-sort-value="Historic Driver 14">
+<a href="/game/driver?series=trucks&amp;id=archived-14&amp;view=career">Historic Driver 14</a>
+</td><td class="numeric " data-sort-value="860">
+860</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="16">
+16</td><td class=" " data-sort-value="Historic Driver 15">
+<a href="/game/driver?series=trucks&amp;id=archived-15&amp;view=career">Historic Driver 15</a>
+</td><td class="numeric " data-sort-value="850">
+850</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="17">
+17</td><td class=" " data-sort-value="Historic Driver 16">
+<a href="/game/driver?series=trucks&amp;id=archived-16&amp;view=career">Historic Driver 16</a>
+</td><td class="numeric " data-sort-value="840">
+840</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="18">
+18</td><td class=" " data-sort-value="Historic Driver 17">
+<a href="/game/driver?series=trucks&amp;id=archived-17&amp;view=career">Historic Driver 17</a>
+</td><td class="numeric " data-sort-value="830">
+830</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="19">
+19</td><td class=" " data-sort-value="Historic Driver 18">
+<a href="/game/driver?series=trucks&amp;id=archived-18&amp;view=career">Historic Driver 18</a>
+</td><td class="numeric " data-sort-value="820">
+820</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="20">
+20</td><td class=" " data-sort-value="Historic Driver 19">
+<a href="/game/driver?series=trucks&amp;id=archived-19&amp;view=career">Historic Driver 19</a>
+</td><td class="numeric " data-sort-value="810">
+810</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="21">
+21</td><td class=" " data-sort-value="Historic Driver 20">
+<a href="/game/driver?series=trucks&amp;id=archived-20&amp;view=career">Historic Driver 20</a>
+</td><td class="numeric " data-sort-value="800">
+800</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="22">
+22</td><td class=" " data-sort-value="Historic Driver 21">
+<a href="/game/driver?series=trucks&amp;id=archived-21&amp;view=career">Historic Driver 21</a>
+</td><td class="numeric " data-sort-value="790">
+790</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="23">
+23</td><td class=" " data-sort-value="Historic Driver 22">
+<a href="/game/driver?series=trucks&amp;id=archived-22&amp;view=career">Historic Driver 22</a>
+</td><td class="numeric " data-sort-value="780">
+780</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="24">
+24</td><td class=" " data-sort-value="Historic Driver 23">
+<a href="/game/driver?series=trucks&amp;id=archived-23&amp;view=career">Historic Driver 23</a>
+</td><td class="numeric " data-sort-value="770">
+770</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="25">
+25</td><td class=" " data-sort-value="Historic Driver 24">
+<a href="/game/driver?series=trucks&amp;id=archived-24&amp;view=career">Historic Driver 24</a>
+</td><td class="numeric " data-sort-value="760">
+760</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr></tbody></table></div>
+</section><section class="card padded"><h3>ARCA<small>Champion: Historic Driver 0</small></h3>
+
+
+<div class="table-scroll report-scroll" tabindex="0" role="region" aria-label="Scrollable statistics"><table class="sortable"><thead><tr><th aria-sort="none"><button type="button" data-sort-column="0">Position <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="1">Name <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="2">Points <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="3">Wins <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="4">Top5 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="5">Top10 <span aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button" data-sort-column="6">Avg Finish <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+<tr class=""><td class="numeric " data-sort-value="1">
+1</td><td class=" " data-sort-value="Historic Driver 0">
+<a href="/game/driver?series=arca&amp;id=archived-0&amp;view=career">Historic Driver 0</a>
+</td><td class="numeric " data-sort-value="1000">
+1000</td><td class="numeric " data-sort-value="3">
+3</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="2">
+2</td><td class=" " data-sort-value="Historic Driver 1">
+<a href="/game/driver?series=arca&amp;id=archived-1&amp;view=career">Historic Driver 1</a>
+</td><td class="numeric " data-sort-value="990">
+990</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="3">
+3</td><td class=" " data-sort-value="Historic Driver 2">
+<a href="/game/driver?series=arca&amp;id=archived-2&amp;view=career">Historic Driver 2</a>
+</td><td class="numeric " data-sort-value="980">
+980</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="4">
+4</td><td class=" " data-sort-value="Historic Driver 3">
+<a href="/game/driver?series=arca&amp;id=archived-3&amp;view=career">Historic Driver 3</a>
+</td><td class="numeric " data-sort-value="970">
+970</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="5">
+5</td><td class=" " data-sort-value="Historic Driver 4">
+<a href="/game/driver?series=arca&amp;id=archived-4&amp;view=career">Historic Driver 4</a>
+</td><td class="numeric " data-sort-value="960">
+960</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="6">
+6</td><td class=" " data-sort-value="Historic Driver 5">
+<a href="/game/driver?series=arca&amp;id=archived-5&amp;view=career">Historic Driver 5</a>
+</td><td class="numeric " data-sort-value="950">
+950</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="7">
+7</td><td class=" " data-sort-value="Historic Driver 6">
+<a href="/game/driver?series=arca&amp;id=archived-6&amp;view=career">Historic Driver 6</a>
+</td><td class="numeric " data-sort-value="940">
+940</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="8">
+8</td><td class=" " data-sort-value="Historic Driver 7">
+<a href="/game/driver?series=arca&amp;id=archived-7&amp;view=career">Historic Driver 7</a>
+</td><td class="numeric " data-sort-value="930">
+930</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="9">
+9</td><td class=" " data-sort-value="Historic Driver 8">
+<a href="/game/driver?series=arca&amp;id=archived-8&amp;view=career">Historic Driver 8</a>
+</td><td class="numeric " data-sort-value="920">
+920</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="10">
+10</td><td class=" " data-sort-value="Historic Driver 9">
+<a href="/game/driver?series=arca&amp;id=archived-9&amp;view=career">Historic Driver 9</a>
+</td><td class="numeric " data-sort-value="910">
+910</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="11">
+11</td><td class=" " data-sort-value="Historic Driver 10">
+<a href="/game/driver?series=arca&amp;id=archived-10&amp;view=career">Historic Driver 10</a>
+</td><td class="numeric " data-sort-value="900">
+900</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="12">
+12</td><td class=" " data-sort-value="Historic Driver 11">
+<a href="/game/driver?series=arca&amp;id=archived-11&amp;view=career">Historic Driver 11</a>
+</td><td class="numeric " data-sort-value="890">
+890</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="13">
+13</td><td class=" " data-sort-value="Historic Driver 12">
+<a href="/game/driver?series=arca&amp;id=archived-12&amp;view=career">Historic Driver 12</a>
+</td><td class="numeric " data-sort-value="880">
+880</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="14">
+14</td><td class=" " data-sort-value="Historic Driver 13">
+<a href="/game/driver?series=arca&amp;id=archived-13&amp;view=career">Historic Driver 13</a>
+</td><td class="numeric " data-sort-value="870">
+870</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="15">
+15</td><td class=" " data-sort-value="Historic Driver 14">
+<a href="/game/driver?series=arca&amp;id=archived-14&amp;view=career">Historic Driver 14</a>
+</td><td class="numeric " data-sort-value="860">
+860</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="16">
+16</td><td class=" " data-sort-value="Historic Driver 15">
+<a href="/game/driver?series=arca&amp;id=archived-15&amp;view=career">Historic Driver 15</a>
+</td><td class="numeric " data-sort-value="850">
+850</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="17">
+17</td><td class=" " data-sort-value="Historic Driver 16">
+<a href="/game/driver?series=arca&amp;id=archived-16&amp;view=career">Historic Driver 16</a>
+</td><td class="numeric " data-sort-value="840">
+840</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="18">
+18</td><td class=" " data-sort-value="Historic Driver 17">
+<a href="/game/driver?series=arca&amp;id=archived-17&amp;view=career">Historic Driver 17</a>
+</td><td class="numeric " data-sort-value="830">
+830</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="19">
+19</td><td class=" " data-sort-value="Historic Driver 18">
+<a href="/game/driver?series=arca&amp;id=archived-18&amp;view=career">Historic Driver 18</a>
+</td><td class="numeric " data-sort-value="820">
+820</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="20">
+20</td><td class=" " data-sort-value="Historic Driver 19">
+<a href="/game/driver?series=arca&amp;id=archived-19&amp;view=career">Historic Driver 19</a>
+</td><td class="numeric " data-sort-value="810">
+810</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="21">
+21</td><td class=" " data-sort-value="Historic Driver 20">
+<a href="/game/driver?series=arca&amp;id=archived-20&amp;view=career">Historic Driver 20</a>
+</td><td class="numeric " data-sort-value="800">
+800</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="22">
+22</td><td class=" " data-sort-value="Historic Driver 21">
+<a href="/game/driver?series=arca&amp;id=archived-21&amp;view=career">Historic Driver 21</a>
+</td><td class="numeric " data-sort-value="790">
+790</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="23">
+23</td><td class=" " data-sort-value="Historic Driver 22">
+<a href="/game/driver?series=arca&amp;id=archived-22&amp;view=career">Historic Driver 22</a>
+</td><td class="numeric " data-sort-value="780">
+780</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="24">
+24</td><td class=" " data-sort-value="Historic Driver 23">
+<a href="/game/driver?series=arca&amp;id=archived-23&amp;view=career">Historic Driver 23</a>
+</td><td class="numeric " data-sort-value="770">
+770</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr><tr class=""><td class="numeric " data-sort-value="25">
+25</td><td class=" " data-sort-value="Historic Driver 24">
+<a href="/game/driver?series=arca&amp;id=archived-24&amp;view=career">Historic Driver 24</a>
+</td><td class="numeric " data-sort-value="760">
+760</td><td class="numeric " data-sort-value="0">
+0</td><td class="numeric " data-sort-value="5">
+5</td><td class="numeric " data-sort-value="10">
+10</td><td class="numeric " data-sort-value="15.2">
+15.2</td></tr></tbody></table></div>
+</section>
+</div></details></section>
+
+<footer class="page-footer">Racing Manager · test · Changes save automatically</footer></main></div>
+<script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/game.js" defer></script><script src="file:///C:/Users/renzo/Documents/Python/Racing%20Simulator/flask_ui/static/dense-ui.js" defer></script></body></html>

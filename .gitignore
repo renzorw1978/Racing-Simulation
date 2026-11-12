@@ -1,0 +1,10 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+
+# Generated reports, previews and local player saves
+/analysis/output/
+/output/
+/saves/*.json

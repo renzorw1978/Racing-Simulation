@@ -1,0 +1,9 @@
+{% with notices = get_flashed_messages(with_categories=true) %}
+{% if notices %}<div class="toast-stack" aria-label="Notifications">
+  {% for category,message in notices %}
+  <div class="toast {{ category }}" role="{{ 'alert' if category=='error' else 'status' }}" data-toast>
+    <span>{{ message }}</span><button type="button" class="toast-close" aria-label="Dismiss notification">×</button>
+  </div>
+  {% endfor %}
+</div>{% endif %}
+{% endwith %}
