@@ -646,6 +646,8 @@ Day-36
     still timing issues when you come into pit it just like shoots down your time even if on track
     need to compare lap times from one driver to real life so it can make sense with dropoff
 
+Day-37
+    added to github
 
 Main Goals
     sponsors: (80%)
