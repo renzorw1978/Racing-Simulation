@@ -54,6 +54,73 @@ interrupted run. `sim` is zero-based. `race_number` counts actual races;
 `round` is the schedule week and can have gaps for off-weeks. Each invocation
 starts over rather than resuming.
 
+### Live-race lap times and tire falloff
+
+```powershell
+python -m analysis.lap_time_analysis --driver "Kyle Larson" --sims 100 --plot
+```
+
+Defaults to 100 full-field, 400-lap Charlotte Cup races with Kyle Larson.
+Change `--driver` using an active driver's full name or ID; `--series`, `--track`,
+`--laps`, and `--seed` are also configurable. Track lap limits match Single Race.
+This uses the full `engine.live_race.LiveRace` model, including normal cautions,
+incidents, traffic, pit visits and resource use. The observed driver receives
+the same automatic strategy as the AI. Career saves and browser races are not
+changed. Start with `--sims 1 --laps 10` for a short check; 100 live races take
+considerably longer than a career results report.
+
+Writes:
+
+- `lap_time_analysis_raw.csv`: exact interpolated lap crossings, tire condition,
+  fuel, tire-service stint, green tire age, mode, yellow/pit/restart flags and
+  normalized pace loss. `sim` is zero-based; lap numbers are one-based.
+- `lap_time_analysis_summary.csv`: `simulation` outcomes, `race_lap` aggregates
+  and `tire_age` aggregates, with sample counts, averages/min/max, medians and
+  10–90% ranges. When supplied, real observations and comparison deltas are
+  included in these rows. A tuning-configuration hash and driver context are
+  retained for interpreting differences between runs.
+- `lap_time_analysis_matrix.csv`: one simulation per row, columns `lap_001`
+  through `lap_400` by default. Missing laps after retirement, a lapped finish or
+  a time limit stay blank rather than being invented or carried forward.
+- With `--plot`, `lap_time_analysis.png`: the 100-race heatmap, clean green lap
+  pace by race lap, and tire-stint falloff with simulation 10–90% bands. This
+  optional chart requires matplotlib and numpy. Gray cells are missing laps;
+  heatmap colors clip to the clean-lap 5–95% range to keep degradation visible.
+
+Raw and matrix files flush after each completed trial; summary and PNG are
+written when the batch completes. An invocation starts over and overwrites its
+selected outputs. `--max-hours` limits each simulated trial (default 12 race-clock
+hours); capped trials are explicitly marked `time_limit`.
+
+For a real comparison, prepare a CSV for the **same single driver and event**:
+
+```csv
+lap,lap_time_s,clean_green,stint,green_tire_age
+1,30.25,true,0,0
+2,30.37,true,0,1
+3,30.51,true,0,2
+4,82.15,false,0,
+```
+
+Those numbers only illustrate the input format. Pass the actual file with
+`--real-laps PATH --plot`; nothing is downloaded or substituted for missing data.
+Only `lap` and `lap_time_s` are mandatory (times can be seconds or `m:ss`).
+Without explicit `clean_green` flags, real laps appear in the raw lap-index
+comparison but are excluded from clean pace and falloff comparisons. Tire-age
+comparison additionally needs `stint` and `green_tire_age`.
+
+Clean simulated laps contain neither yellow nor pit activity and exclude the
+first two green laps after a caution. Green tire age is zero-based and counts
+green laps, including those restart laps, since the most recent tire service;
+two-tire changes start a new stint too. Fuel-only stops retain the stint.
+Falloff subtracts the median of the first three eligible **observed** laps in
+each stint (or fewer, with `baseline_samples` reported). It is not an isolated
+tire-physics measurement: fuel, traffic, driver mode and conditions can affect
+pace, and a truncated real stint need not start on fresh tires.
+
+Override paths with `--raw-output`, `--summary-output`, `--matrix-output` and
+`--plot-output`. Relative paths resolve from the project root.
+
 ### Driver development
 
 ```powershell
