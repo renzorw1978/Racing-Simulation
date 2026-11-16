@@ -26,10 +26,10 @@ DRIVER = "Kyle Larson"
 SERIES_ID = "cup"
 TRACK_ID = "charlotte"
 BASE_SEED = 42
-RAW_OUTPUT_PATH = "analysis/output/lap_time_analysis_raw.csv"
-SUMMARY_OUTPUT_PATH = "analysis/output/lap_time_analysis_summary.csv"
-MATRIX_OUTPUT_PATH = "analysis/output/lap_time_analysis_matrix.csv"
-PLOT_OUTPUT_PATH = "analysis/output/lap_time_analysis.png"
+RAW_OUTPUT_PATH = "analysis/output/new_lap_time_analysis_raw.csv"
+SUMMARY_OUTPUT_PATH = "analysis/output/new_lap_time_analysis_summary.csv"
+MATRIX_OUTPUT_PATH = "analysis/output/new_lap_time_analysis_matrix.csv"
+PLOT_OUTPUT_PATH = "analysis/output/new_lap_time_analysis.png"
 # ----------------------------------------
 
 CONTEXT = ("sim", "sim_seed", "season_year", "series_id", "track_id",
