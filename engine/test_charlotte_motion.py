@@ -14,6 +14,27 @@ class CharlotteMotionTests(unittest.TestCase):
         t=next(t for t in self.state.schedule if t and t.id==track)
         return LiveRace(self.state,t,player or self.state.active_driver_ids()[0],40,42)
 
+    def test_late_curve_preserves_early_wear_and_never_recovers_grip(self):
+        race=self.race()
+        motion=race.motion
+        motion.config.update(tire_pace_loss_scale=.75,late_tire_relief=.85)
+        for wear in (0,.05,.15,.25,.33):
+            self.assertAlmostEqual(motion.pace_wear(1-wear),.75*wear)
+        losses=[motion.pace_wear(1-i/1000) for i in range(1001)]
+        speeds=[motion.corner_speed(.5,1-i/1000) for i in range(1001)]
+        self.assertTrue(all(a<=b for a,b in zip(losses,losses[1:])))
+        self.assertTrue(all(a>=b for a,b in zip(speeds,speeds[1:])))
+        for wear in (.33,.37):
+            left=motion.pace_wear(1-wear+1e-6)
+            center=motion.pace_wear(1-wear)
+            right=motion.pace_wear(1-wear-1e-6)
+            self.assertAlmostEqual(center-left,right-center,places=9)
+        race.player.tires=.55
+        self.assertAlmostEqual(race.tire_pace_penalty(race.player),3.6*motion.pace_wear(.55))
+        self.assertLess(motion.pace_wear(.55),.75*.45)
+        motion.config['late_tire_relief']=0
+        self.assertAlmostEqual(motion.pace_wear(.55),.75*.45)
+
     def test_full_field_includes_every_active_driver_and_selected_player(self):
         for player in self.state.active_driver_ids()[::7]:
             r=self.race(player=player)
@@ -43,6 +64,44 @@ class CharlotteMotionTests(unittest.TestCase):
         self.assertGreater(motion.corner_speed(.5,banking=24),motion.corner_speed(.5,banking=0))
         low,high=motion.lateral(.1),motion.lateral(.88)
         self.assertGreater(motion.path_scale(.28,high),motion.path_scale(.28,low))
+
+    def test_tire_pace_tuning_preserves_fresh_speed_and_softens_worn_speed(self):
+        r=self.race();c=r.player
+        r.motion.config['tire_pace_loss_scale']=1
+        c.tires=1
+        fresh_lap=r.lap_time(c);fresh_corner=r.motion.corner_speed(.5,c.tires)
+        c.tires=.65
+        old_lap=r.lap_time(c);old_corner=r.motion.corner_speed(.5,c.tires)
+        r.motion.config['tire_pace_loss_scale']=.75
+        self.assertLess(r.lap_time(c),old_lap)
+        self.assertGreater(r.lap_time(c),fresh_lap)
+        self.assertGreater(r.motion.corner_speed(.5,c.tires),old_corner)
+        self.assertLess(r.motion.corner_speed(.5,c.tires),fresh_corner)
+        c.tires=1
+        self.assertEqual(r.lap_time(c),fresh_lap)
+        self.assertEqual(r.motion.corner_speed(.5,c.tires),fresh_corner)
+
+    def test_tire_pace_tuning_does_not_change_resource_or_pit_thresholds(self):
+        races=[self.race(),self.race()]
+        for r,scale in zip(races,[1,.75]):
+            r.motion.config['tire_pace_loss_scale']=scale
+            r.caution_phase='pit_open';r.caution_remaining=4
+            c=r.player;c.progress=5;c.tires=.64;c.fuel=25
+            r.ai_strategy(c)
+        old,new=races
+        self.assertEqual(old.wear,new.wear)
+        self.assertEqual(old.capacity,new.capacity)
+        self.assertEqual(old.burn(old.player),new.burn(new.player))
+        self.assertEqual(old.player.pit_plan,new.player.pit_plan)
+        self.assertIsNotNone(new.player.pit_plan)
+
+    def test_zero_pace_scale_removes_pace_loss_but_not_physical_wear(self):
+        r=self.race();c=r.player;r.motion.config['tire_pace_loss_scale']=0
+        fresh_lap=r.lap_time(c);fresh_corner=r.motion.corner_speed(.5,c.tires)
+        c.tires=.2
+        self.assertEqual(r.lap_time(c),fresh_lap)
+        self.assertEqual(r.motion.corner_speed(.5,c.tires),fresh_corner)
+        self.assertEqual(r.wear,.011)
 
     def test_paths_flow_between_wall_setup_and_apex_without_lane_snapping(self):
         motion=CharlotteMotion(traffic_geometry('charlotte'))

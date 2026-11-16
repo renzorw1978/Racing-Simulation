@@ -89,11 +89,22 @@ class LapTimeAnalysisTests(unittest.TestCase):
             path.write_text('lap,lap_time_s\n1,nan\n', encoding='utf-8')
             with self.assertRaises(ValueError):read_real_laps(path)
 
+    def test_invalid_late_relief_preserves_existing_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths=[Path(directory)/name for name in ('raw.csv','summary.csv','matrix.csv')]
+            for path in paths:path.write_text('preserve me')
+            for relief in (-.1,1.1,float('nan')):
+                with self.assertRaisesRegex(ValueError,'late_tire_relief'):
+                    run_lap_time_analysis(sims=1,laps=10,late_tire_relief=relief,
+                        raw_output_path=paths[0],summary_output_path=paths[1],matrix_output_path=paths[2])
+            self.assertTrue(all(path.read_text()=='preserve me' for path in paths))
+
     def test_short_limit_exports_blank_uncompleted_laps(self):
         with tempfile.TemporaryDirectory() as directory:
             paths = [Path(directory)/name for name in ('raw.csv','summary.csv','matrix.csv')]
             run_lap_time_analysis(sims=1, laps=10, raw_output_path=paths[0],
-                summary_output_path=paths[1], matrix_output_path=paths[2], max_hours=.001)
+                summary_output_path=paths[1], matrix_output_path=paths[2], max_hours=.001,
+                tire_pace_loss_scale=.75)
             with paths[0].open(newline='') as handle:
                 self.assertEqual(list(csv.DictReader(handle)), [])
             with paths[2].open(newline='') as handle:
@@ -103,6 +114,8 @@ class LapTimeAnalysisTests(unittest.TestCase):
             with paths[1].open(newline='') as handle:
                 summary = list(csv.DictReader(handle))
             self.assertEqual(summary[0]['missing_laps'], '10')
+            self.assertEqual(float(summary[0]['late_tire_relief']),0)
+            self.assertEqual(float(summary[0]['tire_pace_loss_scale']),.75)
 
 
 if __name__ == '__main__':unittest.main()

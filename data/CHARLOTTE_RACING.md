@@ -21,9 +21,26 @@ For races of 200 or more laps, the fixed simulation step is .5 seconds to keep
 long playback responsive; shorter Charlotte races retain the .25-second step.
 Timing-line crossings remain interpolated within each step.
 
+The first tire-pace calibration uses `tire_pace_loss_scale: 0.75`: a three-seed,
+267-lap Larson pilot reduced median post-stop falloff at stint laps 26–30 from
+1.184 s to 0.921 s (reference: 0.937 s), with seven qualifying stints in each
+setting. At laps 36–40 it reduced 1.599 s to 1.462 s (reference: 1.199 s), with
+four qualifiers in each. Pit counts were identical, but traffic/cautions changed.
+This is a first tuning pass; the new setting has not yet been run over all 100
+baseline seeds. `analysis.tire_falloff_analysis` reproduces both the original
+window method and fixed/paired lap-40 cohorts from saved CSVs.
+
 - `corner_banking_deg` and `straight_banking_deg`: sourced banking inputs.
 - `fuel_capacity_laps`, `tire_wear_per_green_lap`: Charlotte stint length and
   condition falloff; caution laps consume half fuel and 15% of green tire wear.
+- `tire_pace_loss_scale`: strength of both the lap-pace and corner-grip losses
+  as tires wear. With `late_tire_relief: 0`, `1` reproduces the old effect; `0.75` softens
+  it by 25%. Fresh-tire limits, condition consumption, fuel burn and AI pit
+  thresholds are unchanged. Actual stop timing can still move as racing changes.
+- `late_tire_relief`: fraction of marginal pace loss removed after 33-37% wear.
+  The second candidate is `0.85`; `0` restores uniform scaling. A smooth
+  integrated transition preserves early pace and never restores grip as wear
+  increases. Both lap penalty and corner grip use the same curve.
 - `long_race_step_seconds`: fixed physics step for Charlotte races of 200+
   laps. Motion history still lets the browser interpolate between positions.
 - `inner_radius_m`, `radius_gain_m`, `grip`: approximate effective corner limits.
@@ -97,3 +114,9 @@ catch their queue slot, then merge; they do not restart the steering decision
 toward the same blocker every simulation step.
 The Charlotte-only **Test caution** button triggers this procedure under green
 so you can inspect it without waiting for a random incident.
+
+The late-curve three-trial pilot uses `late_tire_relief: 0.85`. Median falloff
+at 36-40 is 1.206 s versus Larson 1.199 s (previous tune 1.462 s). At 26-30
+it is 0.892 s versus Larson 0.937 s (previous 0.921 s). Only two candidate
+races supply qualifying stints; the third retired at lap 114. Full details,
+counts and caveats: `analysis/output/tire_pace_calibration/late_curve/findings.md`.

@@ -212,12 +212,16 @@ class LiveRace(CautionMixin,GreenPitMixin):
             ordered=[next(live) if not c.retired and c.finish_time is None else c for c in ordered]
         return ordered
 
+    def tire_pace_penalty(self,car):
+        wear=self.motion.pace_wear(car.tires) if self.motion else 1-car.tires
+        return wear*(1.0 if self.race_type=='superspeedway' else 3.6)
+
     def lap_time(self, car):
         pace = MODES[car.mode][0]
         pack = self.race_type == 'superspeedway'
         late = max(0,1-(self.laps-car.progress)/max(3,self.laps*.15))
         return max(10, self.base_lap + (80 - car.rating) * (.018 if pack else .075) + pace
-                   + (1 - car.tires) * (1.0 if pack else 3.6) + abs(car.handling) * .55
+                   + self.tire_pace_penalty(car) + abs(car.handling) * .55
                    + car.lap_variation - car.race_form*.055 - car.race_luck*.025*late
                    - (car.clutch-85)*self.profile['clutch_weight']*.06*late)
 
@@ -650,7 +654,7 @@ class LiveRace(CautionMixin,GreenPitMixin):
                 text=f'{remaining:.1f} laps to go; current range {fuel_laps:.1f}. Pit within {max(0, fuel_laps - 1):.1f} laps for a safety margin.'))
         else:
             advice.append(dict(level='good', title='Fuel reaches the finish', text=f'Projected margin: {fuel_laps - remaining:.1f} laps at your current pace.'))
-        tire_cost = (1 - c.tires) * 3.6
+        tire_cost = self.tire_pace_penalty(c) if self.motion else (1-c.tires)*3.6
         recovery = tire_cost * remaining
         pit_loss = self.pit_loss(c, dict(tires='four', fuel=min(self.capacity, remaining + 1), adjust='none'))
         if self.caution_phase=='collecting':

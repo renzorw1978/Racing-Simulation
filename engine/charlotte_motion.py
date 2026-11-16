@@ -20,6 +20,12 @@ def smooth(value):
 class CharlotteMotion:
     def __init__(self,geometry):
         self.config=json.loads((Path(__file__).resolve().parents[1]/'data/charlotte_racing.json').read_text())
+        loss_scale=self.config.get('tire_pace_loss_scale',1.0)
+        if type(loss_scale) not in (int,float) or not math.isfinite(loss_scale) or not 0<=loss_scale<=1:
+            raise ValueError('Charlotte tire_pace_loss_scale must be between 0 and 1.')
+        relief=self.config.get('late_tire_relief',0.0)
+        if type(relief) not in (int,float) or not math.isfinite(relief) or not 0<=relief<=1:
+            raise ValueError('Charlotte late_tire_relief must be between 0 and 1.')
         self.geometry=geometry
         self.limit=(geometry['track_width']-geometry['width'])/2-geometry['clearance']
         self.inside=geometry['inside_sign']
@@ -75,10 +81,28 @@ class CharlotteMotion:
             result=max(result,enter*leave)
         return result
 
+    def pace_wear(self,tires):
+        """Flatten late-stint loss without ever making worn tires faster.
+
+        Integrating smoothstep keeps loss and its slope continuous. After
+        33--37% wear, only (1-relief) of the original marginal loss remains.
+        Physical condition and pit decisions continue to use actual tires.
+        """
+        wear=1-tires
+        scale=self.config.get('tire_pace_loss_scale',1.0)
+        relief=self.config.get('late_tire_relief',0.0)
+        x=clamp((wear-.33)/.04,0,1)
+        integral=.04*(x**3-.5*x**4)+max(0,wear-.37)
+        return scale*(wear-relief*integral)
+
     def corner_speed(self,position,tires=1.0,banking=None):
         cfg=self.config
         theta=math.radians(cfg['corner_banking_deg'] if banking is None else banking)
-        grip=cfg['grip']*(.90+.10*tires)
+        # Scale pace loss, not the resource condition used for pit strategy.
+        # With scale 1 and no relief, preserve the original calculation for replay.
+        loss_scale=cfg.get('tire_pace_loss_scale',1.0)
+        effective_tires=tires if loss_scale==1 and not cfg.get('late_tire_relief',0) else 1-self.pace_wear(tires)
+        grip=cfg['grip']*(.90+.10*effective_tires)
         radius=cfg['inner_radius_m']+position*cfg['radius_gain_m']
         support=(math.sin(theta)+grip*math.cos(theta))/max(.15,math.cos(theta)-grip*math.sin(theta))
         return math.sqrt(9.81*radius*support)

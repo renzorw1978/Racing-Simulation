@@ -60,7 +60,8 @@ starts over rather than resuming.
 python -m analysis.lap_time_analysis --driver "Kyle Larson" --sims 100 --plot
 ```
 
-Defaults to 100 full-field, 400-lap Charlotte Cup races with Kyle Larson.
+Defaults to 100 full-field Charlotte Cup races with Kyle Larson. The current
+`LAPS` setting is 267; use `--laps 400` for a full 400-lap run.
 Change `--driver` using an active driver's full name or ID; `--series`, `--track`,
 `--laps`, and `--seed` are also configurable. Track lap limits match Single Race.
 This uses the full `engine.live_race.LiveRace` model, including normal cautions,
@@ -80,7 +81,8 @@ Writes:
   included in these rows. A tuning-configuration hash and driver context are
   retained for interpreting differences between runs.
 - `lap_time_analysis_matrix.csv`: one simulation per row, columns `lap_001`
-  through `lap_400` by default. Missing laps after retirement, a lapped finish or
+  through the requested race length (`lap_267` with the current default).
+  Missing laps after retirement, a lapped finish or
   a time limit stay blank rather than being invented or carried forward.
 - With `--plot`, `lap_time_analysis.png`: the 100-race heatmap, clean green lap
   pace by race lap, and tire-stint falloff with simulation 10–90% bands. This
@@ -117,6 +119,36 @@ Falloff subtracts the median of the first three eligible **observed** laps in
 each stint (or fewer, with `baseline_samples` reported). It is not an isolated
 tire-physics measurement: fuel, traffic, driver mode and conditions can affect
 pace, and a truncated real stint need not start on fresh tires.
+
+For same-seed tire-pace A/B tests, `--tire-pace-loss-scale 1` replays the old
+Charlotte tire effect; `--tire-pace-loss-scale 0.75` replays the first uniform
+softened effect. Either explicit scale override disables late relief unless
+`--late-tire-relief` is also supplied. With no overrides, trials use the game JSON.
+The second candidate uses `--tire-pace-loss-scale 0.75 --late-tire-relief 0.85`.
+Relief flattens marginal pace loss smoothly after 33-37% wear; loss remains
+monotone and actual wear is unchanged. Both settings are recorded in summaries.
+This overrides only the trial's in-memory config; it does not edit the game JSON.
+Keep seed, driver, track and race length identical, and choose distinct output
+paths for each batch so baseline data is preserved. The scale and resulting
+configuration hash are recorded in the reports. This setting changes pace loss
+only; resource wear and AI condition thresholds are unchanged.
+
+To reproduce the post-stop window comparison using saved raw batches:
+
+```powershell
+python -m analysis.tire_falloff_analysis --baseline analysis/output/lap_time_analysis_raw.csv --candidate analysis/output/tire_pace_calibration/candidate_raw.csv
+```
+
+The reference defaults to the curated `Actual` stints in
+`analysis/output/all_stints_vs_opening.csv`; override with `--reference-stints`.
+It uses the first uninterrupted clean stretch of each post-stop tire stint,
+normalizes to stint laps 4–8, then compares 26–30 and 36–40. Outputs follow
+the raw/summary CSV convention in `analysis/output/tire_pace_calibration`.
+`baseline_all` preserves the full original sample; `baseline_same_seeds` selects
+only the candidate's trials. Separate `reached_40` cohorts keep the same stints
+in both windows, and `paired_reached_40` additionally requires the same
+simulation/stint IDs to reach 40 in both settings. That pairing still cannot
+hold traffic and caution history constant once the racing trajectories diverge.
 
 Override paths with `--raw-output`, `--summary-output`, `--matrix-output` and
 `--plot-output`. Relative paths resolve from the project root.

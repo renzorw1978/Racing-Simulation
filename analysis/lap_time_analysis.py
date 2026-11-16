@@ -269,7 +269,7 @@ def plot_report(rows, outcomes, real_rows, laps, destination, title):
 def run_lap_time_analysis(sims=SIMS, laps=LAPS, driver=DRIVER, series_id=SERIES_ID,
         track_id=TRACK_ID, seed=BASE_SEED, raw_output_path=RAW_OUTPUT_PATH,
         summary_output_path=SUMMARY_OUTPUT_PATH, matrix_output_path=MATRIX_OUTPUT_PATH,
-        real_laps_path=None, plot_output_path=None, max_hours=12):
+        real_laps_path=None, plot_output_path=None, max_hours=12, tire_pace_loss_scale=None, late_tire_relief=None):
     if sims < 1 or not math.isfinite(max_hours) or max_hours <= 0:
         raise ValueError('sims and max_hours must be positive.')
     world = build_new_world()
@@ -284,6 +284,15 @@ def run_lap_time_analysis(sims=SIMS, laps=LAPS, driver=DRIVER, series_id=SERIES_
         raise ValueError(f'Track not in {series_id} schedule: {track_id}')
     # Validate before opening/truncating any report destination.
     prototype = ObservedRace(state, track, selected.id, laps, seed)
+    if tire_pace_loss_scale is not None:
+        if not math.isfinite(tire_pace_loss_scale) or not 0<=tire_pace_loss_scale<=1 or not prototype.motion:
+            raise ValueError('tire_pace_loss_scale requires Charlotte and a value between 0 and 1.')
+        prototype.motion.config['tire_pace_loss_scale']=tire_pace_loss_scale
+        prototype.motion.config['late_tire_relief']=0.0
+    if late_tire_relief is not None:
+        if not math.isfinite(late_tire_relief) or not 0<=late_tire_relief<=1 or not prototype.motion:
+            raise ValueError('late_tire_relief requires Charlotte and a value between 0 and 1.')
+        prototype.motion.config['late_tire_relief']=late_tire_relief
     deadline = math.floor(max_hours*3600/prototype.step_seconds)*prototype.step_seconds
     if deadline < prototype.step_seconds:
         raise ValueError('max_hours must allow at least one simulation step.')
@@ -311,6 +320,11 @@ def run_lap_time_analysis(sims=SIMS, laps=LAPS, driver=DRIVER, series_id=SERIES_
         for sim in range(sims):
             sim_seed = stable_seed('lap-times', seed, sim, series_id, track_id, selected.id)
             race = ObservedRace(state, track, selected.id, laps, sim_seed)
+            if tire_pace_loss_scale is not None:
+                race.motion.config['tire_pace_loss_scale']=tire_pace_loss_scale
+                race.motion.config['late_tire_relief']=0.0
+            if late_tire_relief is not None:
+                race.motion.config['late_tire_relief']=late_tire_relief
             while not race.finished and not race.player.retired and race.player.finish_time is None and race.time < deadline-1e-9:
                 race.advance(min(180, deadline-race.time))
             c = race.player
@@ -322,6 +336,8 @@ def run_lap_time_analysis(sims=SIMS, laps=LAPS, driver=DRIVER, series_id=SERIES_
                 base_seed=seed, field_size=len(race.cars), driver_rating=c.rating,
                 driver_consistency=c.consistency, driver_reliability=c.reliability,
                 pit_crew=c.pit_crew, real_laps_source=str(real_path) if real_path else None,
+                tire_pace_loss_scale=race.motion.config.get('tire_pace_loss_scale',1.0) if race.motion else None,
+                late_tire_relief=race.motion.config.get('late_tire_relief',0.0) if race.motion else None,
                 laps_completed=len(rows), missing_laps=laps-len(rows),
                 position=race.order().index(c)+1, stops=c.stops, cautions=race.cautions,
                 race_time_s=round(race.time, 3), finish_time_s=c.finish_time)
@@ -350,6 +366,9 @@ if __name__ == '__main__':
     parser.add_argument('--track', default=TRACK_ID)
     parser.add_argument('--seed', type=int, default=BASE_SEED)
     parser.add_argument('--max-hours', type=float, default=12)
+    parser.add_argument('--tire-pace-loss-scale', type=float,
+                        help='Charlotte-only pace-loss override: 1 reproduces the old tire effect; resource wear is unchanged.')
+    parser.add_argument('--late-tire-relief', type=float, help='Charlotte late-loss flattening, 0 to 1; 0 keeps uniform scaling. A pace-scale override alone disables relief for legacy replay.')
     parser.add_argument('--raw-output', default=RAW_OUTPUT_PATH)
     parser.add_argument('--summary-output', default=SUMMARY_OUTPUT_PATH)
     parser.add_argument('--matrix-output', default=MATRIX_OUTPUT_PATH)
@@ -360,6 +379,7 @@ if __name__ == '__main__':
     try:
         run_lap_time_analysis(args.sims, args.laps, args.driver, args.series, args.track,
             args.seed, args.raw_output, args.summary_output, args.matrix_output,
-            args.real_laps, args.plot_output if args.plot else None, args.max_hours)
+            args.real_laps, args.plot_output if args.plot else None, args.max_hours,
+            args.tire_pace_loss_scale, args.late_tire_relief)
     except (ValueError, KeyError) as exc:
         parser.error(str(exc))
