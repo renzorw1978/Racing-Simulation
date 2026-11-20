@@ -652,7 +652,7 @@ Day-37
 Day-38
     figured out the simulator lost about 0.37 seconds per lap more than larson during laps 26-30
     and that by laps 36-40 the simulator lost about 0.6 seconds extra compared to real life
-    
+    moving it back to reality
 
 Main Goals
     sponsors: (80%)

@@ -7,6 +7,11 @@ existing model and full field. Career simulations and saved rosters are unaffect
 Tune `charlotte_racing.json`; start a new race after changing it. It is read for
 each Charlotte race. This is a strategy prototype, not calibrated car physics.
 
+Both tire-pace tuning passes have been reverted in the active configuration:
+`tire_pace_loss_scale: 1.0` and `late_tire_relief: 0.0` restore the original
+linear tire effect. The pilot results below are historical; saved analysis
+outputs and optional calibration controls remain available for reference.
+
 `field_size: null` uses the full active field. Set a positive count, such as 15,
 to return to a smaller tuning field containing your driver and nearby qualifiers.
 Charlotte allows 10–400 laps; the setup defaults to the 400-lap race. Other ovals
