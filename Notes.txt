@@ -677,4 +677,47 @@ Main Goals
         helps with all of those ratings
     single player mode (50%)
     pretty looking (60%)
+
+File map
+Racing Simulator/
+│
+├── flask_app.py              Current launcher
+├── flask_game.py             Career web application
+├── flask_views.py            Data prepared for career screens
+├── live_race_web.py          Single Race web API
+├── game_service.py           Shared game operations
+├── market_presenter.py       Shared rating/market display helpers
+│
+├── engine/                   Simulation and gameplay rules
+├── models/                   Structures holding game information
+├── data/                     Starting rosters, schedules, tuning, sources
+├── persistence/              Save-file conversion and loading
+├── flask_ui/                 Current browser interface
+│   ├── templates/            HTML pages and reusable page sections
+│   └── static/               JavaScript, CSS, maps, appearance settings
+│
+├── saves/                    Your saved careers
+│
+├── app.py                    Earlier Streamlit launcher/interface
+├── ui.py                     Earlier Streamlit UI helpers
+├── ui_market.py              Earlier Streamlit market screen
+├── ui_tabs.py                Earlier Streamlit navigation
+├── .streamlit/               Earlier interface's theme settings
+│
+├── analysis/                 Offline simulation and balance reports
+│   └── output/               Reports, reference data, research scripts
+├── tools/                    Map builders and diagnostic utilities
+├── output/                   Generated previews and diagnostics
+├── archive/                  Historical UI experiments
+│
+├── test_*.py / test_*.cjs     Automated checks
+├── README.md                 Project overview
+├── FLASK_PREVIEW.md           Running and gameplay instructions
+├── requirements-flask.txt    Flask dependency declaration
+├── Notes.txt                 Development ideas and history
+│
+├── .venv-flask/               Local Python environment
+├── __pycache__/               Automatically generated Python cache
+├── .git/                     Version-control history
+└── .gitignore                Version-control exclusion rules
     
