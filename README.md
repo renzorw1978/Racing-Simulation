@@ -69,6 +69,9 @@ an explicit start directory for each suite:
 .\.venv-flask\Scripts\python.exe -m unittest test_flask_game test_live_race_web test_track_maps
 ```
 
+## Notes
+Game is still in development. The single live race mode is in testing it is not complete.
+
 The optional Streamlit UI suite is `python -m unittest test_ui`. With Node.js
 installed, run `node test_market_sort.cjs` and `node test_race_motion.cjs` for
 the JavaScript checks.
